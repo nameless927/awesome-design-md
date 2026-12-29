@@ -1,36 +1,39 @@
 ---
-version: "0.2-draft"
+version: "0.3-draft"
 status: "For review. Nothing has been implemented from this file yet."
 name: "Your Name (placeholder)"
-description: "A minimalist personal design kit for finance work: white space, thin rules, light headlines, one typeface, one teal, and copper used only to mark a position."
+description: "A minimalist personal design kit for finance work: white space, thin rules, light headlines, one typeface, navy as the lead colour, and antique gold used only to mark a position."
 basedOn:
+  - "Navy Elegance palette, Donia Design Studios (colour values, from a picture the owner supplied)"
   - "The owner's own published pages (CV, strategy book, app redesign brief, audit report)"
   - "McKinsey Analysis, analyzedBy getdesign.md, https://getdesign.md/design-md/mckinsey"
 referenceLicense: "getdesign.md License, https://getdesign.md/license"
 # The reference is a third-party analysis and is not affiliated with McKinsey.
 # This kit is independent. It uses no McKinsey name, typeface, brand colour or signature mark.
 
-colors:            # light value, then dark value
-  # everyday six
-  ink:             ["#20302E", "#E9EDE9"]
-  muted:           ["#5F6F6B", "#A7B2AC"]
-  rule:            ["#DFE5E3", "#2B3A38"]
-  canvas:          ["#FFFFFF", "#0E1716"]
-  teal:            ["#0F5551", "#4FBFAB"]
-  copper:          ["#C26A2F", "#E08A4E"]
-  # support, used only where named
-  teal-pressed:    ["#0A3F3C", "#7AD3C3"]
-  on-teal:         ["#FFFFFF", "#0A2624"]
-  control:         ["#7F8D89", "#6F7F7A"]   # input line, axis line, context bars
-  watch:           ["#8A6410", "#E0AC4B"]
+colors:            # light value, then dark value. Light is the default.
+  # Navy Elegance, the seven named colours
+  navy:            ["#0F2A44", "#A9BCD2"]   # actions, headlines, chart focus
+  slate-blue:      ["#3D5570", "#B7A997"]   # secondary text, pressed button in light
+  blue-gray:       ["#7A8CA3", "#7A8CA3"]   # context bars, input line, axis baseline
+  warm-cream:      ["#F2EDE5", "#F2EDE5"]   # text on navy; never a page ground
+  taupe:           ["#B7A997", "#7A8CA3"]   # table header rule
+  antique-gold:    ["#B08A44", "#C9A35C"]   # position marker
+  charcoal:        ["#2A2D31", "#F2EDE5"]   # body text
+  # support, added for this kit
+  canvas:          ["#FFFFFF", "#0A1B2D"]
+  heading:         ["#0F2A44", "#F2EDE5"]
+  rule:            ["#DFD8D0", "#25384D"]   # light value is taupe at 45% on white
+  navy-pressed:    ["#3D5570", "#C9D5E3"]
+  on-navy:         ["#FFFFFF", "#0A1B2D"]
+  watch:           ["#9A4F00", "#F0A35E"]
   breach:          ["#A3312A", "#F08A7E"]
-  on-breach:       ["#FFFFFF", "#0A2624"]
-  deep:            ["#0A2624", "#0A2624"]   # title slide only
-  on-deep:         ["#FFFFFF", "#FFFFFF"]
-  # extra series, only when a chart compares three or more things
-  series-2:        ["#C26A2F", "#D0763A"]
-  series-3:        ["#3A6BC8", "#4F86E0"]
-  series-4:        ["#A64F8C", "#C766A8"]
+  on-breach:       ["#FFFFFF", "#0A1B2D"]
+  title-slide:     ["#0F2A44", "#0F2A44"]
+  # only when a chart compares two or three separate series
+  series-1:        ["#2F62A3", "#4F86E0"]
+  series-2:        ["#AE8330", "#B08A2F"]
+  series-3:        ["#A04E8C", "#C766A8"]
 
 typography:
   family: '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif'
@@ -46,16 +49,16 @@ spacing: [4px, 8px, 16px, 24px, 32px, 56px, 72px, 96px]
 borders: { rule: 1px, selected: 2px, focus: 3px }
 
 components:
-  button:       { background: teal, text: on-teal, padding: 10px 24px, minHeight: 44px, pressed: teal-pressed }
-  link-action:  { text: teal, underline: 1px, minHeight: 44px, pressed: teal-pressed }
-  input:        { border: bottom 1px control, background: none, text: ink, minHeight: 44px }
-  tab:          { text: muted, selected: ink with a 2px teal underline }
-  table:        { header: small muted, cell: small, value: weight 500, border: bottom 1px rule, padding: 14px 24px 14px 0 }
-  axis:         { line: 1px rule, limit: 1px ink, marker: 11px copper }
-  status:       { within: tick in ink, watch: triangle in watch, breach: cross in breach, word: always }
-  account-bar:  { paper: 1px dashed control below, real: solid breach fill with on-breach text }
-  chart:        { focus: teal, context: control, label: small, baseline: 1px control }
-  title-slide:  { background: deep, text: on-deep }
+  button:       { background: navy, text: on-navy, padding: 10px 24px, minHeight: 44px, pressed: navy-pressed }
+  link-action:  { text: navy, underline: 1px, minHeight: 44px, pressed: navy-pressed }
+  input:        { border: bottom 1px blue-gray, background: none, text: charcoal, minHeight: 44px }
+  tab:          { text: slate-blue, selected: charcoal with a 2px navy underline }
+  table:        { header: small slate-blue over a 1px taupe line, cell: small, value: weight 500, border: bottom 1px rule, padding: 14px 24px 14px 0 }
+  axis:         { line: 1px rule, limit: 1px charcoal, marker: 11px antique-gold }
+  status:       { within: tick in charcoal, watch: triangle in watch, breach: cross in breach, word: always }
+  account-bar:  { paper: 1px dashed blue-gray below, real: solid breach fill with on-breach text }
+  chart:        { focus: navy, context: blue-gray, label: small, baseline: 1px blue-gray }
+  title-slide:  { background: title-slide, text: warm-cream }
   memo:         { maxWidth: 680px }
 ---
 
@@ -63,21 +66,22 @@ components:
 
 Professional, clean, minimalist. **If a mark carries no information, remove it.**
 
-## 1. What changed in 0.2
+## 1. What changed in 0.3
 
-| Element | 0.1 | 0.2 | Reason |
+Colour only. Layout, type and components stay as refined in 0.2.
+
+| Role | 0.2 | 0.3 | Reason |
 |---|---|---|---|
-| Panels | Bordered boxes on grey | Thin rules on white | White space already separates them |
-| Dashboard | Three cards repeated in a table | One table with the axis inside | Each figure appears once, on a shared limit line |
-| Copper | Labels, markers, charts | Position markers | One meaning |
-| Status | Filled or outlined tags | Icon and word | Clear without colour |
-| Charts | Two colours | One, with grey for context | Emphasis follows the headline |
-| Measured axis | Every surface, with ticks | Only where position matters | Repetition turns it into decoration |
-| Dark band | Title slide and contact band | Title slide | One strong moment |
-| Buttons | Filled and outlined | One filled, others are links | The main action is obvious |
-| Typeface | Plex Sans and Plex Mono | Plex Sans | Its digits already have equal widths, so columns align |
-| Colour tokens | 24 | 17, of which 6 are everyday | |
-| Text styles | 11 | 5 | |
+| Actions and charts | Teal #0F5551 | Navy #0F2A44 | Your chosen lead colour, and stronger on white |
+| Headlines | Green-black | Navy | Ties titles to the brand colour |
+| Body text | Green-black | Charcoal | Neutral for long text |
+| Secondary text | Grey-green | Slate blue | Contrast 7.69 against 5.29 |
+| Axis marker | Copper | Antique gold | Same job, softer tone |
+| Dividers | Cool grey | Lightened taupe | A little warmth on white |
+| Title slide | Deep teal | Navy with cream text | |
+| Watch status | Amber | Burnt orange | Amber sat too close to gold |
+
+The palette picture uses a cream page. This kit does not: **the ground is always pure white (#FFFFFF)**, and cream is kept for text on navy.
 
 ## 2. Your preferences, with the evidence
 
@@ -86,7 +90,7 @@ These are inferred from seven of your published pages, read in part (mainly thei
 | Preference | Evidence | Confidence |
 |---|---|---|
 | White page, light theme first | All seven pages use a white light-theme ground. The app brief specified bone paper (#F0EBDC), yet the brief itself and the book both ship on white. | High |
-| Teal and copper | Live CV; confirmed by you for this kit | Confirmed |
+| Navy Elegance palette on white | Your picture and instruction. It replaces the teal and copper of your live CV. | Confirmed |
 | IBM Plex Sans headlines | Live CV replaced the serif shown in its mock-up; confirmed by you | Confirmed |
 | IBM Plex Mono for figures | Five of the seven pages. The two December pages use Inter instead. | High |
 | Colour as classification | App brief, principle 1: "Colour is classification, not mood" | High |
@@ -96,36 +100,40 @@ These are inferred from seven of your published pages, read in part (mainly thei
 
 ## 3. Where each decision came from
 
-| From your pages | From the reference | New |
+| From you | From the reference | New |
 |---|---|---|
-| Teal, copper, Plex Sans, white page, colour with meaning, measured axis, dark theme, 400 body weight | Light large headlines, square corners, no shadows, one action colour, 8px-based spacing | Deep teal title slide, shared limit line, quiet status, underlined inputs |
+| Navy Elegance colours, white page, Plex Sans, colour with meaning, measured axis, dark theme, 400 body weight | Light large headlines, square corners, no shadows, one action colour, 8px-based spacing | Shared limit line, quiet status, underlined inputs, status colours, lightened taupe rule |
 
-Left out on purpose: electric blue, navy, McKinsey Sans and the black circular arrow, which the reference describes as McKinsey's signature mark.
+The reference also uses a dark navy (#051C2C). Yours is lighter and is paired with gold, not electric blue, so the two should not be confused.
+
+Left out on purpose: electric blue, the reference's navy, McKinsey Sans and the black circular arrow, which the reference describes as McKinsey's signature mark.
 
 ## 4. Colour
 
 | Colour | Means | Never |
 |---|---|---|
-| Teal | Action, or the point being made in a chart | Decoration, status |
-| Copper | "You are here" on an axis | Text, buttons, status |
+| Navy | Action, headline, or the point being made in a chart | Large decorative fills, except the title slide |
+| Slate blue | Secondary text | |
+| Blue gray | Context bars, input lines | Small text |
+| Antique gold | "You are here" on an axis | Text, buttons, status |
+| Taupe | Dividers | Text |
+| Warm cream | Text on navy | A page or panel ground |
+| Charcoal | Body text | |
 | Watch and breach | An exception. Breach also fills the real-money bar. | Chart series |
-| Deep | The title slide | Anywhere else |
 
-`series-2` shares copper's light value, so do not put an axis marker inside a chart that uses it.
+`series-2` is close to gold, so do not put an axis marker inside a chart that uses it.
 
 | Contrast (4.5 needed for small text, 3.0 for graphics) | Light | Dark |
 |---|---|---|
-| Ink on canvas | 13.78 | 15.40 |
-| Muted on canvas | 5.29 | 8.33 |
-| Teal on canvas | 8.61 | 8.13 |
-| On-teal on teal | 8.61 | 7.12 |
-| Watch on canvas | 5.37 | 8.82 |
-| Breach on canvas | 6.93 | 7.50 |
-| On-breach on breach | 6.93 | 6.57 |
-| Copper on canvas, graphics only | 3.89 | 6.87 |
-| Control on canvas, graphics only | 3.46 | 4.33 |
-
-**For your CV:** its small copper labels (3.89) and faint grey text (#8A968F, 3.07) miss the 4.5 minimum. Use ink or muted instead.
+| Navy on canvas | 14.63 | 8.95 |
+| Charcoal on canvas | 13.83 | 14.92 |
+| Slate blue on canvas | 7.69 | 7.57 |
+| On-navy on navy | 14.63 | 8.95 |
+| Cream on the navy title slide | 12.56 | 12.56 |
+| Watch on canvas | 6.01 | 8.37 |
+| Breach on canvas | 6.93 | 7.16 |
+| Blue gray on canvas, graphics only | 3.44 | 5.06 |
+| Antique gold on canvas, graphics only | 3.20 | 7.35 |
 
 ## 5. Type and layout
 
@@ -138,7 +146,7 @@ Left out on purpose: electric blue, navy, McKinsey Sans and the black circular a
 
 ## 6. The measured axis
 
-One line, one limit, one copper marker. Limits share a scale of 0 to 120% used, so the limit line runs straight down the table. For a minimum ratio such as LCR or NSFR, limit used is the minimum divided by the actual.
+One line, one limit, one gold marker. Limits share a scale of 0 to 120% used, so the limit line runs straight down the table. For a minimum ratio such as LCR or NSFR, limit used is the minimum divided by the actual.
 
 | Surface | Use |
 |---|---|
@@ -172,9 +180,12 @@ Set the watch trigger for each metric. The sample NSFR uses 105%.
 
 | Type | Statement |
 |---|---|
-| Known | You chose teal and copper, Plex Sans Light and all four uses |
+| Known | You chose Navy Elegance on a white ground, Plex Sans Light and all four uses |
+| Known | The seven hex values are the ones printed on your picture. The printed colours look slightly different there, which is normal for a photo or screenshot. |
+| Assumed | "Reduce teal" means remove it completely |
 | Assumed | You accept square corners, since you asked to build on version 0.1 |
 | Assumed | The reference describes McKinsey's site accurately. It was not checked against the live site. |
+| Open | Whether your live CV should move from teal to navy too |
 | Open | The brand name, and whether it is available as a trademark |
 | Open | Dropping Plex Mono replaces an option you accepted earlier. It can return for table figures alone. |
 | Not checked | The full getdesign.md licence terms. Read them before you publish or sell anything that includes the reference file. |
