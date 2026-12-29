@@ -1,5 +1,5 @@
 ---
-version: "0.5-draft"
+version: "0.6-draft"
 status: "For review. Nothing has been implemented from this file yet."
 name: "Your Name (placeholder)"
 description: "A minimalist personal design kit for finance work: white space, thin rules, light headlines, one typeface, navy as the lead colour, and antique gold used only to mark a position."
@@ -68,7 +68,17 @@ components:
 
 Professional, clean, minimalist. **If a mark carries no information, remove it.**
 
-## 1. What changed in 0.5
+## 1. What changed in 0.6
+
+- **Wordmark added.** The name is IBM Plex Sans Medium in navy. Letters after the name are Regular in slate blue, at the same size.
+- **On navy**, the name is cream and the letters are taupe.
+- **Monogram** for small square spaces: white initials on a navy square.
+- Clear space on every side is at least the height of the capital letters. The full wordmark is never narrower than 120px.
+- No gold, outline, shadow or stretched version.
+- **Shared style file added:** `kit.css`. Add `class="kit"` to a page's body to use it.
+- The name itself is not in this repository, because the repository is public.
+
+### What changed in 0.5
 
 Spacing only, about a quarter tighter. Text sizes, colours and 44px touch targets are unchanged.
 
@@ -220,13 +230,12 @@ Set the watch trigger for each metric. The sample NSFR uses 105%.
 | Assumed | You accept square corners, since you asked to build on version 0.1 |
 | Assumed | The reference describes McKinsey's site accurately. It was not checked against the live site. |
 | Open | Whether your live CV should move from teal to navy too |
-| Open | The brand name, and whether it is available as a trademark |
+| Known | The brand name is chosen and held outside this public repository |
+| Not checked | Trademark availability, and CFA Institute's current rules for using its letters in a wordmark |
 | Open | Dropping Plex Mono replaces an option you accepted earlier. It can return for table figures alone. |
 | Not checked | The full getdesign.md licence terms. Read them before you publish or sell anything that includes the reference file. |
 
 ## 10. After approval
 
-1. Choose the name and draw the wordmark.
-2. Turn the tokens into a shared style file and a design-system page.
-3. Build the slide and memo templates.
-4. Restyle the CV, then the trading tools.
+1. Build the slide and memo templates.
+2. Restyle the CV, then the trading tools.
