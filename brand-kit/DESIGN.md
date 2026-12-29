@@ -1,6 +1,6 @@
 ---
-version: "0.6-draft"
-status: "For review. Nothing has been implemented from this file yet."
+version: "1.0"
+status: "Approved as the default for all of the owner's work."
 name: "Your Name (placeholder)"
 description: "A minimalist personal design kit for finance work: white space, thin rules, light headlines, one typeface, navy as the lead colour, and antique gold used only to mark a position."
 basedOn:
@@ -49,6 +49,10 @@ shadows: none
 spacing: { row: 10px, small: 12px, paragraph: 16px, group: 24px, block: 40px, major: 52px, section: 72px }
 borders: { rule: 1px, selected: 2px, focus: 3px }
 
+office:              # points, for the slide and memo templates
+  slide:   { size: 13.33 x 7.5in, margin: 0.7in, cover: 44pt light, title: 28pt light, body: 16pt, table and chart: 14pt, source: 12pt }
+  memo:    { size: A4, margin: 1in, title: 22pt light, heading: 11pt medium, body: 11pt, table and note: 9.5pt }
+
 components:
   button:       { background: navy, text: on-navy, padding: 10px 24px, minHeight: 44px, pressed: navy-pressed }
   link-action:  { text: navy, underline: 1px, minHeight: 44px, pressed: navy-pressed }
@@ -64,92 +68,20 @@ components:
   memo:         { maxWidth: 680px }
 ---
 
-# Personal design kit
+# Design kit
 
 Professional, clean, minimalist. **If a mark carries no information, remove it.**
 
-## 1. What changed in 0.6
+## 1. Always
 
-- **Wordmark added.** The name is IBM Plex Sans Medium in navy. Letters after the name are Regular in slate blue, at the same size.
-- **On navy**, the name is cream and the letters are taupe.
-- **Monogram** for small square spaces: white initials on a navy square.
-- Clear space on every side is at least the height of the capital letters. The full wordmark is never narrower than 120px.
-- No gold, outline, shadow or stretched version.
-- **Shared style file added:** `kit.css`. Add `class="kit"` to a page's body to use it.
-- The name itself is not in this repository, because the repository is public.
+1. The page is pure white (#FFFFFF). Never cream. Dark is an option, never the default.
+2. Navy leads. One typeface, IBM Plex Sans. Square corners, thin rules, no shadows, no boxes around figures.
+3. Titles state the finding, not the topic.
+4. Any result below zero is maroon and keeps its minus sign.
+5. Every figure has a unit and a date. Every status has an icon and a word.
+6. Spacing is snug: use the values in `spacing`, not larger ones.
 
-### What changed in 0.5
-
-Spacing only, about a quarter tighter. Text sizes, colours and 44px touch targets are unchanged.
-
-| Gap | 0.4 | 0.5 |
-|---|---|---|
-| Between sections | 96px | 72px |
-| Table row height | 49px | 41px |
-| Around each page, top and bottom | Up to 72px | Up to 52px |
-| Between blocks | 56 to 72px | 40 to 52px |
-| Between paragraphs | 24px | 16px |
-| Body line height | 24px | 23px |
-| Slide chart height | 200px | 250px, because a slide has a fixed shape |
-
-### What changed in 0.4
-
-**Any result below zero is maroon**, in every form it takes: figure, label, bar, point or dot.
-
-| Case | Colour |
-|---|---|
-| Negative figure, label, bar, point, dot | Maroon |
-| Earlier negative bars, when the latest one is the message | Lighter maroon bar, maroon label |
-| Positive result | Charcoal figure, navy bar, gold dot |
-| Limit, input or scenario, such as a −60m limit or a −100 bp shock | Neutral. It is a setting, not a result. |
-| Breach, and the real-money bar | Maroon. This replaces the brighter red, so the kit has one red. |
-
-- **Always write the minus sign.** Show a loss as −62, not 62, in tables and charts. Colour never works alone.
-- **Colour follows the sign, not a judgement.** A negative repricing gap is not always bad, and an NSFR of 103% can be weak while positive. Status, with its icon and word, says whether something needs action.
-
-### What changed in 0.3
-
-Colour only. Layout, type and components stay as refined in 0.2.
-
-| Role | 0.2 | 0.3 | Reason |
-|---|---|---|---|
-| Actions and charts | Teal #0F5551 | Navy #0F2A44 | Your chosen lead colour, and stronger on white |
-| Headlines | Green-black | Navy | Ties titles to the brand colour |
-| Body text | Green-black | Charcoal | Neutral for long text |
-| Secondary text | Grey-green | Slate blue | Contrast 7.69 against 5.29 |
-| Axis marker | Copper | Antique gold | Same job, softer tone |
-| Dividers | Cool grey | Lightened taupe | A little warmth on white |
-| Title slide | Deep teal | Navy with cream text | |
-| Watch status | Amber | Burnt orange | Amber sat too close to gold |
-
-The palette picture uses a cream page. This kit does not: **the ground is always pure white (#FFFFFF)**, and cream is kept for text on navy.
-
-## 2. Your preferences, with the evidence
-
-These are inferred from seven of your published pages, read in part (mainly their style code). An assistant probably wrote much of that code, so a repeated choice is evidence of what you accepted, not proof of what you prefer.
-
-| Preference | Evidence | Confidence |
-|---|---|---|
-| White page, light theme first | All seven pages use a white light-theme ground. The app brief specified bone paper (#F0EBDC), yet the brief itself and the book both ship on white. | High |
-| Navy Elegance palette on white | Your picture and instruction. It replaces the teal and copper of your live CV. | Confirmed |
-| IBM Plex Sans headlines | Live CV replaced the serif shown in its mock-up; confirmed by you | Confirmed |
-| IBM Plex Mono for figures | Five of the seven pages. The two December pages use Inter instead. | High |
-| Colour as classification | App brief, principle 1: "Colour is classification, not mood" | High |
-| Position on a measured axis | App brief, principle 2 | High |
-| Flat, ruled, square surfaces | Book, app brief and both December pages. The CV and risk desk still use rounded cards and shadows. | Medium |
-| Conclusion first, then evidence | December pages and your stated SCQA preference | High |
-
-## 3. Where each decision came from
-
-| From you | From the reference | New |
-|---|---|---|
-| Navy Elegance colours, white page, Plex Sans, colour with meaning, measured axis, dark theme, 400 body weight | Light large headlines, square corners, no shadows, one action colour, 8px-based spacing | Shared limit line, quiet status, underlined inputs, status colours, lightened taupe rule |
-
-The reference also uses a dark navy (#051C2C). Yours is lighter and is paired with gold, not electric blue, so the two should not be confused.
-
-Left out on purpose: electric blue, the reference's navy, McKinsey Sans and the black circular arrow, which the reference describes as McKinsey's signature mark.
-
-## 4. Colour
+## 2. Colour
 
 | Colour | Means | Never |
 |---|---|---|
@@ -179,7 +111,19 @@ Left out on purpose: electric blue, the reference's navy, McKinsey Sans and the 
 | Blue gray on canvas, graphics only | 3.44 | 5.06 |
 | Antique gold on canvas, graphics only | 3.20 | 7.35 |
 
-## 5. Type and layout
+## 3. Negative results
+
+| Case | Colour |
+|---|---|
+| Negative figure, label, bar, point or dot | Maroon |
+| Earlier or secondary negative bars | Lighter maroon bar, maroon label |
+| Positive result | Charcoal figure, navy bar, gold dot |
+| Limit, input or scenario, such as a −60m limit or a −100 bp shock | Neutral. It is a setting, not a result. |
+| Breach, and the real-money bar | Maroon |
+
+Colour follows the sign, not a judgement. A negative repricing gap is not always bad, and a ratio can be weak while positive. Status says whether something needs action.
+
+## 4. Type and layout
 
 - The larger the text, the lighter it is.
 - Nothing on screen is smaller than 14px.
@@ -188,7 +132,10 @@ Left out on purpose: electric blue, the reference's navy, McKinsey Sans and the 
 - Leave 72px between page sections, less on phones. Add space before you add a line, and a line before you add a box.
 - Below 768px, everything stacks into one column.
 
-## 6. The measured axis
+
+On slides and memos, use the point sizes in `office`. The 14px minimum applies to screens.
+
+## 5. The measured axis
 
 One line, one limit, one marker, gold for a positive result and maroon for a negative one. Limits share a scale of 0 to 120% used, so the limit line runs straight down the table. For a minimum ratio such as LCR or NSFR, limit used is the minimum divided by the actual.
 
@@ -200,42 +147,37 @@ One line, one limit, one marker, gold for a positive result and maroon for a neg
 
 Set the watch trigger for each metric. The sample NSFR uses 105%.
 
+## 6. Wordmark
+
+- The name is held outside this repository, because the repository is public.
+- On white, the name is medium weight in navy. Letters after it are regular weight in slate blue, at the same size.
+- On navy, the name is cream and the letters are taupe.
+- The monogram, white initials on a navy square, is for small square spaces.
+- Clear space is at least the height of the capitals. The full version is never narrower than 120px.
+- No gold, outline, shadow or stretching.
+
 ## 7. Surfaces
 
 | Surface | Structure |
 |---|---|
 | CV and site | Proposition, one action, timeline, three proof figures |
-| Slides | The title states the finding. One chart. Source and page number only. |
+| Slides | Finding as title, one chart or table, source, page number. Navy only on the title slide. |
 | Dashboard | Account bar, headline, limits table, one chart |
-| Memo | Conclusion, options, decision requested, known and assumed |
+| Memo | Conclusion, options, reason, decision requested, known and assumed |
 
 **Paper and real-money accounts must never look alike.** This is the one place where the kit is deliberately loud.
 
-## 8. Before you finish a page
+## 8. Before you finish
 
 1. Is there one filled button at most?
 2. Does the title state a finding?
 3. Does every figure have a unit and a date?
-4. Does every status have an icon and a word?
+4. Is every negative result maroon, with its sign?
 5. Does any figure appear twice?
 6. Can a box, line or colour go without losing meaning?
 
-## 9. Known, assumed and open
+## 9. Sources and limits
 
-| Type | Statement |
-|---|---|
-| Known | You chose Navy Elegance on a white ground, Plex Sans Light and all four uses |
-| Known | The seven hex values are the ones printed on your picture. The printed colours look slightly different there, which is normal for a photo or screenshot. |
-| Assumed | "Reduce teal" means remove it completely |
-| Assumed | You accept square corners, since you asked to build on version 0.1 |
-| Assumed | The reference describes McKinsey's site accurately. It was not checked against the live site. |
-| Open | Whether your live CV should move from teal to navy too |
-| Known | The brand name is chosen and held outside this public repository |
-| Not checked | Trademark availability, and CFA Institute's current rules for using its letters in a wordmark |
-| Open | Dropping Plex Mono replaces an option you accepted earlier. It can return for table figures alone. |
-| Not checked | The full getdesign.md licence terms. Read them before you publish or sell anything that includes the reference file. |
-
-## 10. After approval
-
-1. Build the slide and memo templates.
-2. Restyle the CV, then the trading tools.
+- **From the owner:** Navy Elegance colours, white page, maroon negatives, snug spacing, IBM Plex Sans.
+- **From the reference analysis:** light large headlines, square corners, no shadows, one action colour. Left out on purpose: electric blue, the reference's navy (#051C2C), McKinsey Sans and the circular arrow.
+- **Not checked:** the reference against McKinsey's live site, the full getdesign.md licence, trademark availability of the name, and professional-body rules on using their letters in a logo.

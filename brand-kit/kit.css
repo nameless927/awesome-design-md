@@ -1,4 +1,4 @@
-/* Personal design kit 0.6: shared style file. Values follow DESIGN.md.
+/* Personal design kit 1.0: shared style file. Values follow DESIGN.md.
    Font: IBM Plex Sans 300, 400, 500. Light by default; add data-theme="dark" to any element for the dark version. */
 :root{color-scheme:light;
   --navy:light-dark(#0F2A44,#A9BCD2); --navy-pressed:light-dark(#3D5570,#C9D5E3); --on-navy:light-dark(#FFFFFF,#0A1B2D);
