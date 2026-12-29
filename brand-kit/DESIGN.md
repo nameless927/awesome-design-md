@@ -1,5 +1,5 @@
 ---
-version: "0.3-draft"
+version: "0.4-draft"
 status: "For review. Nothing has been implemented from this file yet."
 name: "Your Name (placeholder)"
 description: "A minimalist personal design kit for finance work: white space, thin rules, light headlines, one typeface, navy as the lead colour, and antique gold used only to mark a position."
@@ -27,8 +27,9 @@ colors:            # light value, then dark value. Light is the default.
   navy-pressed:    ["#3D5570", "#C9D5E3"]
   on-navy:         ["#FFFFFF", "#0A1B2D"]
   watch:           ["#9A4F00", "#F0A35E"]
-  breach:          ["#A3312A", "#F08A7E"]
-  on-breach:       ["#FFFFFF", "#0A1B2D"]
+  maroon:          ["#98203A", "#E8607A"]   # negative results, breach, real-money bar
+  maroon-context:  ["#B96677", "#B04A60"]   # earlier negative bars in a series; never text
+  on-maroon:       ["#FFFFFF", "#0A1B2D"]
   title-slide:     ["#0F2A44", "#0F2A44"]
   # only when a chart compares two or three separate series
   series-1:        ["#2F62A3", "#4F86E0"]
@@ -54,10 +55,11 @@ components:
   input:        { border: bottom 1px blue-gray, background: none, text: charcoal, minHeight: 44px }
   tab:          { text: slate-blue, selected: charcoal with a 2px navy underline }
   table:        { header: small slate-blue over a 1px taupe line, cell: small, value: weight 500, border: bottom 1px rule, padding: 14px 24px 14px 0 }
-  axis:         { line: 1px rule, limit: 1px charcoal, marker: 11px antique-gold }
-  status:       { within: tick in charcoal, watch: triangle in watch, breach: cross in breach, word: always }
-  account-bar:  { paper: 1px dashed blue-gray below, real: solid breach fill with on-breach text }
+  axis:         { line: 1px rule, limit: 1px charcoal, marker: 11px antique-gold, or maroon for a negative result }
+  status:       { within: tick in charcoal, watch: triangle in watch, breach: cross in maroon, word: always }
+  account-bar:  { paper: 1px dashed blue-gray below, real: solid maroon fill with on-maroon text }
   chart:        { focus: navy, context: blue-gray, label: small, baseline: 1px blue-gray }
+  negative:     { figure: maroon, label: maroon, bar: maroon, earlier bar: maroon-context, dot: maroon, sign: always }
   title-slide:  { background: title-slide, text: warm-cream }
   memo:         { maxWidth: 680px }
 ---
@@ -66,7 +68,22 @@ components:
 
 Professional, clean, minimalist. **If a mark carries no information, remove it.**
 
-## 1. What changed in 0.3
+## 1. What changed in 0.4
+
+**Any result below zero is maroon**, in every form it takes: figure, label, bar, point or dot.
+
+| Case | Colour |
+|---|---|
+| Negative figure, label, bar, point, dot | Maroon |
+| Earlier negative bars, when the latest one is the message | Lighter maroon bar, maroon label |
+| Positive result | Charcoal figure, navy bar, gold dot |
+| Limit, input or scenario, such as a −60m limit or a −100 bp shock | Neutral. It is a setting, not a result. |
+| Breach, and the real-money bar | Maroon. This replaces the brighter red, so the kit has one red. |
+
+- **Always write the minus sign.** Show a loss as −62, not 62, in tables and charts. Colour never works alone.
+- **Colour follows the sign, not a judgement.** A negative repricing gap is not always bad, and an NSFR of 103% can be weak while positive. Status, with its icon and word, says whether something needs action.
+
+### What changed in 0.3
 
 Colour only. Layout, type and components stay as refined in 0.2.
 
@@ -115,11 +132,12 @@ Left out on purpose: electric blue, the reference's navy, McKinsey Sans and the 
 | Navy | Action, headline, or the point being made in a chart | Large decorative fills, except the title slide |
 | Slate blue | Secondary text | |
 | Blue gray | Context bars, input lines | Small text |
-| Antique gold | "You are here" on an axis | Text, buttons, status |
+| Antique gold | "You are here" on an axis, for a positive result | Text, buttons, status |
+| Maroon | A negative result, a breach, or the real-money bar | Decoration, positive results |
 | Taupe | Dividers | Text |
 | Warm cream | Text on navy | A page or panel ground |
 | Charcoal | Body text | |
-| Watch and breach | An exception. Breach also fills the real-money bar. | Chart series |
+| Watch | A result near its limit | Chart series |
 
 `series-2` is close to gold, so do not put an axis marker inside a chart that uses it.
 
@@ -131,7 +149,9 @@ Left out on purpose: electric blue, the reference's navy, McKinsey Sans and the 
 | On-navy on navy | 14.63 | 8.95 |
 | Cream on the navy title slide | 12.56 | 12.56 |
 | Watch on canvas | 6.01 | 8.37 |
-| Breach on canvas | 6.93 | 7.16 |
+| Maroon on canvas | 8.07 | 5.29 |
+| On-maroon on maroon | 8.07 | 5.29 |
+| Maroon-context on canvas, graphics only | 4.02 | 3.31 |
 | Blue gray on canvas, graphics only | 3.44 | 5.06 |
 | Antique gold on canvas, graphics only | 3.20 | 7.35 |
 
@@ -146,7 +166,7 @@ Left out on purpose: electric blue, the reference's navy, McKinsey Sans and the 
 
 ## 6. The measured axis
 
-One line, one limit, one gold marker. Limits share a scale of 0 to 120% used, so the limit line runs straight down the table. For a minimum ratio such as LCR or NSFR, limit used is the minimum divided by the actual.
+One line, one limit, one marker, gold for a positive result and maroon for a negative one. Limits share a scale of 0 to 120% used, so the limit line runs straight down the table. For a minimum ratio such as LCR or NSFR, limit used is the minimum divided by the actual.
 
 | Surface | Use |
 |---|---|
