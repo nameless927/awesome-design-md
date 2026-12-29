@@ -1,8 +1,8 @@
 ---
-version: "0.1-draft"
+version: "0.2-draft"
 status: "For review. Nothing has been implemented from this file yet."
 name: "Your Name (placeholder)"
-description: "A personal brand and design kit for finance work: large light headlines, square flat surfaces, one teal action colour, copper used only as a marker, and a measured axis as the signature device."
+description: "A minimalist personal design kit for finance work: white space, thin rules, light headlines, one typeface, one teal, and copper used only to mark a position."
 basedOn:
   - "The owner's own published pages (CV, strategy book, app redesign brief, audit report)"
   - "McKinsey Analysis, analyzedBy getdesign.md, https://getdesign.md/design-md/mckinsey"
@@ -11,79 +11,73 @@ referenceLicense: "getdesign.md License, https://getdesign.md/license"
 # This kit is independent. It uses no McKinsey name, typeface, brand colour or signature mark.
 
 colors:            # light value, then dark value
-  primary:         ["#0F5551", "#4FBFAB"]
-  primary-pressed: ["#0A3F3C", "#7AD3C3"]
-  on-primary:      ["#FFFFFF", "#0A2624"]
-  primary-tint:    ["#E9F1EF", "#12302D"]
-  deep:            ["#0A2624", "#0A2624"]
-  on-deep:         ["#FFFFFF", "#FFFFFF"]
-  on-deep-muted:   ["#A7B8B3", "#A7B8B3"]
-  marker:          ["#C26A2F", "#E08A4E"]
-  label:           ["#A85620", "#E08A4E"]
+  # everyday six
   ink:             ["#20302E", "#E9EDE9"]
   muted:           ["#5F6F6B", "#A7B2AC"]
+  rule:            ["#DFE5E3", "#2B3A38"]
   canvas:          ["#FFFFFF", "#0E1716"]
-  surface:         ["#FFFFFF", "#162221"]
-  canvas-soft:     ["#F6F7F6", "#162221"]
-  hairline:        ["#DFE5E3", "#2B3A38"]
-  control-border:  ["#7F8D89", "#6F7F7A"]
+  teal:            ["#0F5551", "#4FBFAB"]
+  copper:          ["#C26A2F", "#E08A4E"]
+  # support, used only where named
+  teal-pressed:    ["#0A3F3C", "#7AD3C3"]
+  on-teal:         ["#FFFFFF", "#0A2624"]
+  control:         ["#7F8D89", "#6F7F7A"]   # input line, axis line, context bars
   watch:           ["#8A6410", "#E0AC4B"]
-  watch-tint:      ["#FBF1DC", "#2B2614"]
   breach:          ["#A3312A", "#F08A7E"]
   on-breach:       ["#FFFFFF", "#0A2624"]
-  chart-1:         ["#00897B", "#1FA694"]
-  chart-2:         ["#C26A2F", "#D0763A"]
-  chart-3:         ["#3A6BC8", "#4F86E0"]
-  chart-4:         ["#A64F8C", "#C766A8"]
+  deep:            ["#0A2624", "#0A2624"]   # title slide only
+  on-deep:         ["#FFFFFF", "#FFFFFF"]
+  # extra series, only when a chart compares three or more things
+  series-2:        ["#C26A2F", "#D0763A"]
+  series-3:        ["#3A6BC8", "#4F86E0"]
+  series-4:        ["#A64F8C", "#C766A8"]
 
 typography:
-  families:
-    sans: '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif'
-    mono: '"IBM Plex Mono", ui-monospace, Consolas, monospace'
-  display-xl: { family: sans, size: 72px, weight: 300, lineHeight: 76px, letterSpacing: -0.01em }
-  display:    { family: sans, size: 52px, weight: 300, lineHeight: 58px, letterSpacing: -0.01em }
-  display-md: { family: sans, size: 36px, weight: 300, lineHeight: 42px, letterSpacing: 0 }
-  heading:    { family: sans, size: 22px, weight: 500, lineHeight: 30px, letterSpacing: 0 }
-  body-lg:    { family: sans, size: 18px, weight: 400, lineHeight: 28px, letterSpacing: 0 }
-  body:       { family: sans, size: 16px, weight: 400, lineHeight: 24px, letterSpacing: 0 }
-  body-sm:    { family: sans, size: 14px, weight: 400, lineHeight: 20px, letterSpacing: 0 }
-  label:      { family: sans, size: 14px, weight: 600, lineHeight: 20px, letterSpacing: 0 }
-  button:     { family: sans, size: 16px, weight: 500, lineHeight: 24px, letterSpacing: 0 }
-  figure-lg:  { family: sans, size: 44px, weight: 300, lineHeight: 48px, letterSpacing: -0.01em }
-  figure:     { family: mono, size: 14px, weight: 400, lineHeight: 20px, features: tabular-nums }
+  family: '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif'
+  display: { size: 48px, weight: 300, lineHeight: 1.12, letterSpacing: -0.01em, phone: 34px }
+  title:   { size: 32px, weight: 300, lineHeight: 1.22, phone: 26px }   # also large figures
+  heading: { size: 20px, weight: 500, lineHeight: 28px }
+  body:    { size: 16px, weight: 400, lineHeight: 24px }                # weight 500 on buttons and labels
+  small:   { size: 14px, weight: 400, lineHeight: 20px }                # tables, sources, units
 
-rounded: { none: 0px, full: 9999px }   # full is for data points and radio buttons only
-spacing: { xxs: 4px, xs: 8px, sm: 16px, md: 24px, lg: 32px, xl: 40px, xxl: 48px, section: 64px, section-lg: 80px }
-borders: { hairline: 1px, rule: 2px, focus: 3px }
+rounded: 0px        # circles only for axis markers
+shadows: none
+spacing: [4px, 8px, 16px, 24px, 32px, 56px, 72px, 96px]
+borders: { rule: 1px, selected: 2px, focus: 3px }
 
 components:
-  button-primary:     { background: primary, text: on-primary, type: button, padding: 10px 24px, minHeight: 44px, radius: none, pressed: primary-pressed }
-  button-secondary:   { background: surface, text: primary, border: primary, type: button, padding: 10px 24px, minHeight: 44px, radius: none }
-  button-on-deep:     { background: on-deep, text: deep, type: button, padding: 10px 24px, minHeight: 44px, radius: none }
-  input:              { background: surface, text: ink, border: control-border, type: body, padding: 10px 16px, minHeight: 44px, radius: none }
-  datum-axis:         { line: control-border, tick: control-border, marker: marker, value: figure }
-  kpi:                { background: surface, border: hairline, padding: 24px, label: body-sm, value: figure-lg, axis: datum-axis }
-  data-table:         { header: label, headerText: muted, row: body-sm, number: figure, rowBorder: hairline, cellPadding: 10px 16px 10px 0 }
-  status-within:      { background: none, text: ink, icon: check }
-  status-watch:       { background: watch-tint, text: watch, border: watch, icon: triangle }
-  status-breach:      { background: breach, text: on-breach, icon: cross }
-  account-bar-paper:  { background: canvas-soft, text: ink, border: control-border, borderStyle: dashed }
-  account-bar-real:   { background: breach, text: on-breach }
-  deep-band:          { background: deep, text: on-deep, padding: 32px to 64px }
-  slide:              { ratio: 16:9, background: canvas, title: display-md, footer: datum-axis }
-  memo:               { background: canvas, maxWidth: 720px, topBorder: rule ink, title: display-md }
+  button:       { background: teal, text: on-teal, padding: 10px 24px, minHeight: 44px, pressed: teal-pressed }
+  link-action:  { text: teal, underline: 1px, minHeight: 44px, pressed: teal-pressed }
+  input:        { border: bottom 1px control, background: none, text: ink, minHeight: 44px }
+  tab:          { text: muted, selected: ink with a 2px teal underline }
+  table:        { header: small muted, cell: small, value: weight 500, border: bottom 1px rule, padding: 14px 24px 14px 0 }
+  axis:         { line: 1px rule, limit: 1px ink, marker: 11px copper }
+  status:       { within: tick in ink, watch: triangle in watch, breach: cross in breach, word: always }
+  account-bar:  { paper: 1px dashed control below, real: solid breach fill with on-breach text }
+  chart:        { focus: teal, context: control, label: small, baseline: 1px control }
+  title-slide:  { background: deep, text: on-deep }
+  memo:         { maxWidth: 680px }
 ---
 
 # Personal design kit
 
-## 1. Summary
+Professional, clean, minimalist. **If a mark carries no information, remove it.**
 
-| Step | Content |
-|---|---|
-| Situation | Your pages already share habits: white ground, light theme first, teal and copper on the CV, IBM Plex, ruled tables, colour that carries meaning. |
-| Complication | Each page applies them differently. Corner radii run from 0 to 22px, and at least five display typefaces appear across seven pages. The McKinsey reference is disciplined, but it is another firm's identity. |
-| Question | How can you gain the reference's authority and still look like yourself? |
-| Answer | Take its **structure** (light large type, square corners, flat depth, one action colour, 8px spacing). Keep your **identity** (teal, copper, Plex, meaning-led colour, the measured axis). |
+## 1. What changed in 0.2
+
+| Element | 0.1 | 0.2 | Reason |
+|---|---|---|---|
+| Panels | Bordered boxes on grey | Thin rules on white | White space already separates them |
+| Dashboard | Three cards repeated in a table | One table with the axis inside | Each figure appears once, on a shared limit line |
+| Copper | Labels, markers, charts | Position markers | One meaning |
+| Status | Filled or outlined tags | Icon and word | Clear without colour |
+| Charts | Two colours | One, with grey for context | Emphasis follows the headline |
+| Measured axis | Every surface, with ticks | Only where position matters | Repetition turns it into decoration |
+| Dark band | Title slide and contact band | Title slide | One strong moment |
+| Buttons | Filled and outlined | One filled, others are links | The main action is obvious |
+| Typeface | Plex Sans and Plex Mono | Plex Sans | Its digits already have equal widths, so columns align |
+| Colour tokens | 24 | 17, of which 6 are everyday | |
+| Text styles | 11 | 5 | |
 
 ## 2. Your preferences, with the evidence
 
@@ -100,138 +94,94 @@ These are inferred from seven of your published pages, read in part (mainly thei
 | Flat, ruled, square surfaces | Book, app brief and both December pages. The CV and risk desk still use rounded cards and shadows. | Medium |
 | Conclusion first, then evidence | December pages and your stated SCQA preference | High |
 
-## 3. What was merged
+## 3. Where each decision came from
 
-| Decision | Your pages | Reference | This kit | Source |
-|---|---|---|---|---|
-| Headline weight | 500 to 900 | 300 | 300 | Reference |
-| Headline typeface | Plex Sans on the CV | McKinsey Sans (proprietary) | Plex Sans | Yours |
-| Action colour | Teal #0F5551 | Blue #2251FF | Teal #0F5551 | Yours |
-| Dark band | Teal #0F5551 | Navy #051C2C | Deep teal #0A2624 | New |
-| Accent | Copper for text and marks | None in page chrome | Copper for marks; darker copper for labels | Yours, corrected |
-| Corners | 0 to 22px | 0px, except 2px tags and the round icon button | 0px | Reference |
-| Depth | Shadows on some pages | Flat | Flat | Reference |
-| Body weight | 400 | 300 | 400 | Yours |
-| Small labels | Tracked capitals in mono | Bold 14px, 0.02em tracking | Semibold 14px, sentence case | New |
-| Figures | Plex Mono | Not specified | Mono in tables, light sans when large | Both |
-| Signature device | Measured axis | Black circular arrow | Measured axis | Yours |
-| Dark theme | Yes | Not defined | Yes | Yours |
+| From your pages | From the reference | New |
+|---|---|---|
+| Teal, copper, Plex Sans, white page, colour with meaning, measured axis, dark theme, 400 body weight | Light large headlines, square corners, no shadows, one action colour, 8px-based spacing | Deep teal title slide, shared limit line, quiet status, underlined inputs |
+
+Left out on purpose: electric blue, navy, McKinsey Sans and the black circular arrow, which the reference describes as McKinsey's signature mark.
 
 ## 4. Colour
 
-**One rule: each colour has one job.**
-
-| Role | Token | Use | Never |
-|---|---|---|---|
-| Action | `primary` | Buttons, links, selected state | Decoration, status |
-| Marker | `marker` | The axis marker, timeline points. Its light value is shared with `chart-2`. | Text, status |
-| Small label | `label` | 14px section labels | Long text |
-| Anchor | `deep` | Title slide, contact band, footer | More than two bands a page |
-| Neutral | `ink`, `muted`, `hairline`, `control-border` | Text, rules, inputs | |
-| Exception | `watch`, `breach` | Status. `breach` also fills the real-money account bar. | Chart series |
-| Data | `chart-1` to `chart-4` | Series, in this order. In a signed chart, `chart-1` is positive and `chart-2` negative. | Page chrome |
-
-**Passing is quiet.** A metric within its limit shows ink text and a tick. Only exceptions take colour. This also keeps a green "pass" from being confused with the teal action colour.
-
-Contrast against the stated ground (WCAG 2.1 AA asks for 4.5:1 for small text and 3:1 for controls and large text):
-
-| Pair | Light | Dark |
+| Colour | Means | Never |
 |---|---|---|
-| `ink` on `canvas` | 13.78 | 15.40 |
-| `primary` on `canvas` | 8.61 | 8.13 |
-| `on-primary` on `primary` | 8.61 | 7.12 |
-| `muted` on `canvas` | 5.29 | 8.33 |
-| `label` on `canvas` | 5.23 | 6.87 |
-| `marker` on `canvas` (graphics only) | 3.89 | 6.87 |
-| `watch` on `watch-tint` | 4.79 | 7.32 |
-| `on-breach` on `breach` | 6.93 | 6.57 |
-| `control-border` on `surface` | 3.46 | 3.89 |
+| Teal | Action, or the point being made in a chart | Decoration, status |
+| Copper | "You are here" on an axis | Text, buttons, status |
+| Watch and breach | An exception. Breach also fills the real-money bar. | Chart series |
+| Deep | The title slide | Anywhere else |
 
-**Correction to your CV:** its small copper labels use #C26A2F on white, which gives 3.89:1 and misses AA. Its faint grey #8A968F gives 3.07:1. This kit replaces them with `label` and `muted`.
+`series-2` shares copper's light value, so do not put an axis marker inside a chart that uses it.
 
-The chart series passed a colour-blind separation check in both themes. With two or more series, still add a legend or direct labels.
+| Contrast (4.5 needed for small text, 3.0 for graphics) | Light | Dark |
+|---|---|---|
+| Ink on canvas | 13.78 | 15.40 |
+| Muted on canvas | 5.29 | 8.33 |
+| Teal on canvas | 8.61 | 8.13 |
+| On-teal on teal | 8.61 | 7.12 |
+| Watch on canvas | 5.37 | 8.82 |
+| Breach on canvas | 6.93 | 7.50 |
+| On-breach on breach | 6.93 | 6.57 |
+| Copper on canvas, graphics only | 3.89 | 6.87 |
+| Control on canvas, graphics only | 3.46 | 4.33 |
 
-## 5. Typography
+**For your CV:** its small copper labels (3.89) and faint grey text (#8A968F, 3.07) miss the 4.5 minimum. Use ink or muted instead.
 
-- The larger the text, the lighter it gets: 300 for display, 500 for headings, 600 for small labels.
-- Body text is 400, not the reference's 300. Light text at 16px is hard to read in dense finance documents and in print.
-- Tables and dates use Plex Mono with aligned figures. A single large figure uses Plex Sans Light.
-- Text on screen is never below 13px.
-- Both families are free under the SIL Open Font License.
+## 5. Type and layout
 
-## 6. Layout, shape and depth
+- The larger the text, the lighter it is.
+- Nothing on screen is smaller than 14px.
+- Sentence case everywhere. No tracked capitals.
+- Text runs up to 66 characters a line. Content is up to 1072px wide.
+- Leave 96px between page sections, less on phones. Add space before you add a line, and a line before you add a box.
+- Below 768px, everything stacks into one column.
 
-- 8px spacing scale. 64px between page sections, 24px inside panels, 10px above and below table text.
-- Content width up to 1216px. Long text stays under 70 characters a line.
-- All chrome is square. Circles are for data points and radio buttons only.
-- No shadows and no gradients. Separate surfaces with a hairline, a soft ground or a deep band.
-- Below 768px, everything stacks into one column and `display` drops to 36px.
+## 6. The measured axis
 
-## 7. Signature device: the measured axis
+One line, one limit, one copper marker. Limits share a scale of 0 to 120% used, so the limit line runs straight down the table. For a minimum ratio such as LCR or NSFR, limit used is the minimum divided by the actual.
 
-A thin ruled line with regular ticks and one copper marker. The marker always encodes something real.
-
-| Surface | What the marker shows |
+| Surface | Use |
 |---|---|
-| CV and site | The present, on a career timeline |
-| Slides | Position in the deck |
-| Dashboard | The metric against its limit |
-| Memo | Progress towards the decision date |
+| CV and site | Career timeline, once |
+| Dashboard | Every limit |
+| Slides and memos | Only if the finding is about position |
 
-It takes the role that the circular arrow plays in the reference. That arrow is described there as McKinsey's signature mark, so this kit leaves it out.
+Set the watch trigger for each metric. The sample NSFR uses 105%.
 
-## 8. Surfaces
+## 7. Surfaces
 
 | Surface | Structure |
 |---|---|
-| CV and site | Name and proposition in `display`, one action, axis timeline, three proof figures, deep contact band |
-| Slides and reports | Title states the finding. One chart per slide. Source line and axis at the foot. SCQA page for complex cases |
-| Dashboards | Account bar first, then limits on axes, then one chart, then the dense table |
-| Documents | Conclusion first, decision requested, figures table, known and assumed |
+| CV and site | Proposition, one action, timeline, three proof figures |
+| Slides | The title states the finding. One chart. Source and page number only. |
+| Dashboard | Account bar, headline, limits table, one chart |
+| Memo | Conclusion, options, decision requested, known and assumed |
 
-**Paper and real-money accounts must never look alike.** Paper uses a dashed neutral bar. Real money uses a solid breach-red bar. Both carry words as well as colour.
+**Paper and real-money accounts must never look alike.** This is the one place where the kit is deliberately loud.
 
-## 9. Do and do not
+## 8. Before you finish a page
 
-| Do | Do not |
-|---|---|
-| State the finding in the title | Use a topic as a title ("NII overview") |
-| Give every status a word and an icon | Rely on colour alone |
-| Use one primary button per view | Fill panels with teal for decoration |
-| Name the unit and date of every figure | Print a copper number because it looks good |
-| Keep corners square | Mix rounded and square panels |
+1. Is there one filled button at most?
+2. Does the title state a finding?
+3. Does every figure have a unit and a date?
+4. Does every status have an icon and a word?
+5. Does any figure appear twice?
+6. Can a box, line or colour go without losing meaning?
 
-## 10. Accessibility
-
-- 44px minimum target for buttons and inputs.
-- Focus shows a 3px `primary` outline with a 2px offset; on `deep` it is white.
-- Respect the reduced-motion setting. The kit needs no animation.
-- Charts have a text summary and the values in a table or tooltip.
-
-## 11. Issues found in the reference file
-
-| Issue | Handling here |
-|---|---|
-| It says the primary button clears 44px. Its own values give 8 + 24 + 8 = 40px. | Padding raised to 10px, minimum height 44px |
-| It bans shadows, yet its example modal and toast ask for them. | No shadows anywhere |
-| It defines no dark theme or focus state. | Both defined |
-| It covers two pages of a website, not slides, dashboards or documents. | Section 8 is new work |
-
-## 12. Known, assumed, and what would change this
+## 9. Known, assumed and open
 
 | Type | Statement |
 |---|---|
-| Known | Your four answers: teal and copper, Plex Sans Light, all four uses, name left open |
-| Known | Contrast figures are calculated, and the chart colours were tested |
+| Known | You chose teal and copper, Plex Sans Light and all four uses |
+| Assumed | You accept square corners, since you asked to build on version 0.1 |
 | Assumed | The reference describes McKinsey's site accurately. It was not checked against the live site. |
-| Assumed | Square corners suit you, although your CV is rounded |
-| Not checked | The full getdesign.md licence terms. Read them before you publish or sell anything that includes the reference file itself. |
-| Not checked | Trademark availability of any future brand name |
-| Would change it | A preference for a warmer or rounder feel, or an employer template that must take priority |
+| Open | The brand name, and whether it is available as a trademark |
+| Open | Dropping Plex Mono replaces an option you accepted earlier. It can return for table figures alone. |
+| Not checked | The full getdesign.md licence terms. Read them before you publish or sell anything that includes the reference file. |
 
-## 13. After approval
+## 10. After approval
 
-1. Confirm the name and draw the wordmark.
+1. Choose the name and draw the wordmark.
 2. Turn the tokens into a shared style file and a design-system page.
 3. Build the slide and memo templates.
-4. Move the CV first, then the trading tools, comparing each page before and after.
+4. Restyle the CV, then the trading tools.

@@ -1,181 +1,104 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Personal design kit</title>
-<meta name="claude:search" content="A review page for a personal brand and design kit for finance work. The reader switches one sample website, slide set, risk dashboard and memo between three styles, light and dark, then traces where each design decision came from. Teal, copper and white with large light headlines. Also known as a style guide or brand board.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&family=Inter:wght@300;400;500;700&display=swap">
+<meta name="claude:search" content="A review page for a minimalist personal brand and design kit for finance work. The reader switches a sample website, slides, risk dashboard and memo between the refined and previous versions, in light and dark, then reads what was removed and why. White space, thin rules, one teal and light headlines. Also known as a style guide or brand board.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500&display=swap">
 <style>
 :root{color-scheme:light dark;
---pri:light-dark(#0F5551,#4FBFAB);--press:light-dark(#0A3F3C,#7AD3C3);--onpri:light-dark(#FFFFFF,#0A2624);--tint:light-dark(#E9F1EF,#12302D);
---deep:#0A2624;--deepmut:#A7B8B3;--mark:light-dark(#C26A2F,#E08A4E);--lab:light-dark(#A85620,#E08A4E);
---ink:light-dark(#20302E,#E9EDE9);--mut:light-dark(#5F6F6B,#A7B2AC);--bg:light-dark(#FFFFFF,#0E1716);--surf:light-dark(#FFFFFF,#162221);--soft:light-dark(#F6F7F6,#162221);
---line:light-dark(#DFE5E3,#2B3A38);--ctl:light-dark(#7F8D89,#6F7F7A);
---watch:light-dark(#8A6410,#E0AC4B);--watcht:light-dark(#FBF1DC,#2B2614);--bad:light-dark(#A3312A,#F08A7E);--onbad:light-dark(#FFFFFF,#0A2624);
---c1:light-dark(#00897B,#1FA694);--c2:light-dark(#C26A2F,#D0763A);--c3:light-dark(#3A6BC8,#4F86E0);--c4:light-dark(#A64F8C,#C766A8);
---sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
---dw:300;--bw:400;--hw:500;--r:0px;--rb:0px;--sh:none;--lf:var(--sans);--lw:600;--ls:0;--lc:none;--lz:14px;--fig:var(--sans);--figw:300;--trk:-.01em}
+--teal:light-dark(#0F5551,#4FBFAB);--press:light-dark(#0A3F3C,#7AD3C3);--onteal:light-dark(#FFFFFF,#0A2624);--deep:#0A2624;--mark:light-dark(#C26A2F,#E08A4E);
+--ink:light-dark(#20302E,#E9EDE9);--mut:light-dark(#5F6F6B,#A7B2AC);--bg:light-dark(#FFFFFF,#0E1716);--line:light-dark(#DFE5E3,#2B3A38);--ctl:light-dark(#7F8D89,#6F7F7A);
+--watch:light-dark(#8A6410,#E0AC4B);--bad:light-dark(#A3312A,#F08A7E);--onbad:light-dark(#FFFFFF,#0A2624)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-/* the two source styles, applied to the sample stage only */
-[data-style=ref]{--pri:#2251FF;--press:#1C44DC;--onpri:#FFFFFF;--tint:#D9E8FC;--deep:#051C2C;--deepmut:#D0D0D0;--mark:#000000;--lab:#000000;--ink:#000000;--mut:#666666;--bg:#FFFFFF;--surf:#FFFFFF;--soft:#F7F7F7;--line:#E6E6E6;--ctl:#D0D0D0;--watch:#333333;--watcht:#F7F7F7;--bad:#D51F31;--onbad:#FFFFFF;--c1:#2251FF;--c2:#00A9F4;--sans:Inter,"Helvetica Neue",Arial,sans-serif;--mono:Inter,"Helvetica Neue",Arial,sans-serif;--bw:300;--lw:700;--ls:.02em;--trk:0}
-#stage[data-style=ref] button{font:400 18px/24px var(--sans);padding:7px 24px;min-height:0}#stage[data-style=ref] .sec{color:#1E32E6}#stage[data-style=ref] .d1{font-size:clamp(34px,6cqw,64px)}#stage[data-style=ref] .d2{font-size:clamp(25px,4cqw,44px)}#stage[data-style=ref] .half .d2{font-size:24px}
-[data-style=own]{--deep:light-dark(#0F5551,#0F3C39);--deepmut:#BFE9DF;--mark:light-dark(#C26A2F,#E08A4E);--lab:light-dark(#C26A2F,#E08A4E);--pri:light-dark(#0F5551,#4FBFAB);--onpri:light-dark(#FFFFFF,#12161A);--bg:light-dark(#FFFFFF,#12161A);--surf:light-dark(#FFFFFF,#1A1F25);--soft:light-dark(#FEFDFB,#1F252C);--line:light-dark(#E7E0D3,#2B333B);--ctl:light-dark(#E7E0D3,#2B333B);--c1:light-dark(#0F5551,#4FBFAB);--watch:light-dark(#8A6410,#E0AC4B);--dw:600;--hw:700;--r:14px;--rb:9px;--sh:0 2px 6px #20302e0d,0 16px 40px -18px #20302e38;--lf:var(--mono);--ls:.16em;--lc:uppercase;--lz:13px;--figw:600;--trk:-.02em}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:clip}
-h1,h2,h3,p,dl,dd,figure{margin:0}h1{letter-spacing:-.01em}h1,h2{font-weight:300;text-wrap:balance}
-h1{font-size:clamp(36px,5vw,52px);line-height:1.1;max-width:18ch}h2{font-size:clamp(28px,3.4vw,36px);line-height:1.17;max-width:28ch}h3{font-size:22px;line-height:30px;font-weight:500}
-p{max-width:68ch}.mut{color:var(--mut)}.sm{font-size:14px;line-height:1.45}.gap{margin-top:12px}
-.band{padding:clamp(36px,5vw,64px) max(4vw,16px)}.in{max-width:1216px;margin:auto}.soft{background:var(--soft)}
-.deep{background:var(--deep);color:#fff}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
-.hero p{color:var(--deepmut);font-size:18px;line-height:1.55;margin-top:20px}
-.eq{border-top:1px solid #5d7571}.eq div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #35504c}.eq dt{color:var(--deepmut)}
-button,.btn{font:500 16px/24px var(--sans);min-height:44px;padding:9px 24px;border:1px solid var(--pri);border-radius:var(--rb);background:var(--pri);color:var(--onpri);cursor:pointer;text-decoration:none;display:inline-block}
-button:active{background:var(--press)}.sec{background:var(--surf);color:var(--pri)}.ond{background:#fff;border-color:#fff;color:var(--deep)}
-:focus-visible{outline:3px solid var(--pri);outline-offset:2px}.deep :focus-visible{outline-color:#fff}
-.bar{display:flex;flex-wrap:wrap;gap:14px 32px;margin:26px 0 20px;align-items:end}.bar span{display:block;font-size:14px;color:var(--mut);margin-bottom:6px}
-.seg{display:flex;flex-wrap:wrap}.seg button{background:var(--surf);color:var(--ink);border-color:var(--ctl);padding:9px 16px;margin:0 -1px -1px 0;font-size:15px}
-.seg button[aria-pressed=true]{background:var(--pri);color:var(--onpri);border-color:var(--pri);position:relative}
-.seg button:disabled{color:var(--mut);cursor:not-allowed;text-decoration:line-through}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px "IBM Plex Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}p{max-width:66ch}img{max-width:100%;display:block}
+h1,.d{font-size:clamp(34px,4.6vw,48px);line-height:1.12;font-weight:300;letter-spacing:-.01em;text-wrap:balance;max-width:20ch}
+h2,.t{font-size:clamp(26px,3vw,32px);line-height:1.22;font-weight:300;text-wrap:balance;max-width:30ch}
+h3{font-size:20px;line-height:28px;font-weight:500}
+.s{font-size:14px;line-height:20px}.m{color:var(--mut)}.w{font-weight:500}
+section,header{max-width:1120px;margin:auto;padding:clamp(48px,7vw,96px) 24px 0}header{padding-top:clamp(40px,6vw,80px)}section:last-of-type{padding-bottom:96px}
+header p,section>h2+p{margin-top:16px;color:var(--mut)}
+button{font-family:inherit;font-size:16px;line-height:24px;font-weight:500;min-height:44px;padding:9px 24px;border:1px solid var(--teal);border-radius:0;background:var(--teal);color:var(--onteal);cursor:pointer}
+button:active{background:var(--press)}
+.link{background:none;border:0;padding:9px 0;color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.link:active{background:none;color:var(--press)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.ctl{display:flex;flex-wrap:wrap;gap:4px 48px;border-bottom:1px solid var(--line);margin-top:40px}.ctl div{display:flex;flex-wrap:wrap;gap:0 24px}
+.ctl button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:9px 0;margin-bottom:-1px;font-weight:400}.ctl button[aria-pressed=true]{color:var(--ink);border-color:var(--teal);font-weight:500}.ctl button:disabled{opacity:.6;cursor:not-allowed}
 /* sample stage */
-#stage{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:var(--bw);border:1px solid var(--line);container-type:inline-size}
-#stage h3{font-weight:var(--hw)}
-.d1,.d2{font-weight:var(--dw);letter-spacing:var(--trk);line-height:1.1;text-wrap:balance}.d1{font-size:clamp(34px,6cqw,52px)}.d2{font-size:clamp(25px,3.4cqw,36px);line-height:1.17}[data-style=kit] .d2{letter-spacing:0}
-.lab{font:var(--lw) var(--lz)/1.45 var(--lf);letter-spacing:var(--ls);text-transform:var(--lc);color:var(--lab)}
-.pad{padding:clamp(20px,4cqw,48px)}.nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;border-bottom:1px solid var(--line);padding:12px clamp(20px,4cqw,48px)}.nav b{font-weight:var(--hw);margin-right:auto;font-size:18px}.nav span{font-size:15px}
-.ax{display:block;width:100%;height:58px;overflow:visible}.ax text{font:400 13px var(--mono);fill:var(--mut)}.deep .ax text{fill:var(--deepmut)}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:24px}
-.fig{font:var(--figw) 44px/1.1 var(--fig);letter-spacing:-.01em;display:block}
-table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px}th,td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut)}
-.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}th.n{font-family:inherit}
+#stage{background:var(--bg);color:var(--ink);container-type:inline-size;border:1px solid var(--line);border-top:0}
+.pad{padding:clamp(24px,6cqw,72px)}.nav{display:flex;flex-wrap:wrap;gap:4px 32px;padding:20px clamp(24px,6cqw,72px)}.nav b{font-weight:500;margin-right:auto}
+#stage .d{font-size:clamp(32px,5cqw,48px)}#stage .t{font-size:clamp(25px,3.4cqw,32px)}
+.act{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:32px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.cols>div{border-top:1px solid var(--line);padding-top:16px}
+.tl{position:relative;border-top:1px solid var(--ctl);display:flex;justify-content:space-between;padding-top:14px}.tl::after{content:"";position:absolute;right:0;top:-6px;width:11px;height:11px;border-radius:50%;background:var(--mark)}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:20px}th,td{text-align:left;padding:14px 24px 14px 0;border-bottom:1px solid var(--line);vertical-align:middle}th{font-weight:400;color:var(--mut)}.n{text-align:right;white-space:nowrap}td:last-child,th:last-child{padding-right:0}
 .scroll{overflow-x:auto}
-.st{display:inline-flex;gap:6px;align-items:center;font-size:14px;line-height:20px;font-weight:500;padding:2px 8px 2px 0;border-radius:var(--rb);white-space:nowrap}.st svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
-.st.Watch{color:var(--watch);background:var(--watcht);border:1px solid var(--watch);padding-left:8px}.st.Breach{color:var(--onbad);background:var(--bad);padding-left:8px}
-.acct{padding:10px clamp(20px,4cqw,48px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;border:1px dashed var(--ctl);background:var(--soft)}.acct b{font-weight:600}.acct button{margin-left:auto}
-.acct.real{background:var(--bad);color:var(--onbad);border:1px solid var(--bad)}.acct.real button{background:transparent;color:inherit;border-color:currentColor}.acct.real :focus-visible{outline-color:currentColor}
-.slide{aspect-ratio:16/9;padding:clamp(20px,4cqw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);box-shadow:var(--sh)}.slide.deep{background:var(--deep)}
-.half .slide{padding:clamp(18px,2.6cqw,30px)}.scq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-size:15px;line-height:1.4}.scq dt{font-weight:600}
-.memo{max-width:720px;margin:auto;background:var(--bg);border-top:2px solid var(--ink);padding-top:20px}.memo>*+*{margin-top:18px}
-svg.ch{display:block;width:100%;height:230px}svg.ch text{font:400 13px var(--mono);fill:var(--mut)}svg.ch .v{fill:var(--ink);font-size:14px}
-.stagebg{background:var(--soft);padding:clamp(16px,4cqw,48px)}
-/* trace */
-.flow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);margin-top:26px}
-#dec{display:grid;align-content:start}#dec button{background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);text-align:left;display:flex;justify-content:space-between;gap:12px;padding:10px 12px;font-weight:400}
-#dec button[aria-pressed=true]{background:var(--pri);color:var(--onpri)}#dec small{font-size:14px;color:var(--mut)}#dec [aria-pressed=true] small{color:inherit}
-#map svg{display:block;width:100%;height:auto}#why{margin-top:14px;min-height:72px}
-.node{border:1px solid var(--line);background:var(--surf);padding:16px}.node.on{border:2px solid var(--pri);padding:15px}.node b{display:block;font-weight:500;font-size:18px;margin-top:2px}.node.off{color:var(--mut)}
-.join{height:44px;display:block;width:100%}
-.res{background:var(--deep);color:#fff;padding:18px}.res b{display:block;font-weight:300;font-size:28px;line-height:1.2}.res span{color:var(--deepmut);font-size:14px}
-.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px;margin-top:26px}.sw button{all:unset;cursor:pointer;display:block;font-size:14px;line-height:1.45}.sw button:focus-visible{outline:3px solid var(--pri);outline-offset:2px}.sw i{display:block;height:84px;border:1px solid var(--line);margin-bottom:8px}.sw b{display:block;font-weight:500;font-size:16px}.sw code{font:14px var(--mono)}
-.ty{border-top:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:baseline}.ty div{overflow-wrap:anywhere}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
-label{display:block;font-weight:500;margin-bottom:6px}input{font:16px var(--sans);width:100%;min-height:44px;padding:9px 16px;border:1px solid var(--ctl);background:var(--surf);color:var(--ink);border-radius:0}
-.off{color:var(--mut)}button.dis{background:var(--line);border-color:var(--line);color:var(--mut);cursor:not-allowed}
-ul,ol{margin:10px 0 0;padding-left:20px}li{margin-bottom:8px;max-width:66ch}
-@container (max-width:640px){.three,.half{grid-template-columns:minmax(0,1fr)}.slide{aspect-ratio:auto;min-height:260px}.acct button{margin-left:0}.kp{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:767px){.hero,.flow,.pair{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.ty{grid-template-columns:minmax(0,1fr);gap:4px}}
+.st{display:inline-flex;gap:8px;align-items:center;white-space:nowrap;font-size:14px;line-height:20px}.st svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.75}.Watch{color:var(--watch);font-weight:500}.Breach{color:var(--bad);font-weight:500}
+.axc{width:34%;padding-block:0!important}.ax{position:relative;height:49px}.ax::before{content:"";position:absolute;inset:50% 0 auto;border-top:1px solid var(--line)}.ax i{position:absolute;left:83.333%;top:0;bottom:0;border-left:1px solid var(--ink)}.ax b{position:absolute;top:50%;width:11px;height:11px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--mark)}
+.axh{position:relative}.axh span{position:absolute;left:83.333%;transform:translateX(-50%);white-space:nowrap}
+.acct{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:8px clamp(24px,6cqw,72px);border-bottom:1px dashed var(--ctl)}.acct button{margin-left:auto}.real{background:var(--bad);color:var(--onbad);border-bottom:1px solid var(--bad)}.real .link{color:inherit}.real :focus-visible{outline-color:currentColor}
+.ch{display:flex;gap:12px;margin-top:32px}.ch>div{flex:1;text-align:center;font-size:14px;line-height:20px}.ch .p{position:relative;height:200px}.ch i{position:absolute;left:50%;width:32px;margin-left:-16px;background:var(--ctl)}.ch .on{background:var(--teal)}.ch span{position:absolute;left:0;right:0}.ch u{position:absolute;left:-6px;right:-6px;border-top:1px solid var(--ctl)}
+.slide{aspect-ratio:16/9;padding:clamp(24px,5cqw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}.slide .f{display:flex;justify-content:space-between;gap:16px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}.pair .slide{padding:clamp(24px,3.6cqw,40px)}.dark{background:var(--deep);color:#fff}
+.q{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;font-size:14px;line-height:20px}.q dt{font-weight:500}
+.memo{max-width:680px;margin:auto}.memo>*+*{margin-top:24px}.memo .t{margin-top:56px}
+/* kit parts */
+.sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 16px;margin-top:40px}.sw i{display:block;height:72px;border:1px solid var(--line);margin-bottom:12px}
+.ty>div{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:baseline;border-top:1px solid var(--line);padding:18px 0}.ty{margin-top:40px}
+.pt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:40px}.pt .act{margin-top:12px}
+label{display:block;font-size:14px;margin-bottom:6px}input{font-family:inherit;font-size:16px;line-height:24px;width:100%;min-height:44px;padding:9px 0;border:0;border-bottom:1px solid var(--ctl);background:none;color:var(--ink);border-radius:0}
+.chg{margin-top:40px}
+@container (max-width:680px){.nav{gap:4px 24px}.nav b{width:100%}.memo th,.memo td{padding-right:12px}.memo th.n{white-space:normal}.cols,.pair{grid-template-columns:minmax(0,1fr)}.slide{aspect-ratio:auto;min-height:280px}.acct button{margin-left:0}.lim thead{display:none}.lim tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:14px 0;border-bottom:1px solid var(--line)}.lim td{border:0;padding:0}.lim .axc{grid-column:1/-1;width:auto;order:5}.lim td:nth-child(3){color:var(--mut);text-align:left}.lim td:nth-child(3)::before{content:"Limit "}.lim .ax{height:32px}.lim .ax i{top:4px;bottom:4px}}
+@media(max-width:767px){.pt{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:repeat(3,minmax(0,1fr))}.ty>div{grid-template-columns:minmax(0,1fr);gap:4px}.chg thead{display:none}.chg tr{display:block;border-bottom:1px solid var(--line);padding:14px 0}.chg td{display:block;border:0;padding:2px 0}.chg td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}}
 </style></head><body>
 
-<header class="band deep"><div class="in hero"><div><h1>Your identity, with the reference's discipline</h1>
-<p>A draft kit for review. Teal, copper and IBM Plex stay yours. The light headlines, square corners and flat surfaces come from the reference file.</p></div>
-<div><svg class="ax" data-ax="hero" style="height:74px" role="img" aria-label="Kit progress: evidence and design spec done, now at your review, then build and roll out"></svg>
-<dl class="eq gap"><div><dt>Kept</dt><dd>Teal, copper, Plex, colour with meaning, the measured axis</dd></div><div><dt>Adopted</dt><dd>Light large type, square corners, no shadows, 8px spacing</dd></div><div><dt>Left out</dt><dd>Electric blue, navy, McKinsey Sans, the black circular arrow</dd></div></dl></div></div></header>
+<header><h1>The same identity, with fewer parts</h1><p>Version 0.2 of your design kit. Anything that did not carry information was removed. What remains is white space, thin rules, one teal and one typeface.</p></header>
 
-<section class="band"><div class="in"><h2>Compare the same work in three styles</h2>
-<p class="mut gap">Choose a surface, then switch style. The content never changes, so every difference you see is the design. All names and figures in the samples are illustrative.</p>
-<div class="bar"><div><span>Surface</span><div class="seg" id="surf" role="group" aria-label="Surface"></div></div><div><span>Style</span><div class="seg" id="sty" role="group" aria-label="Style"></div></div><div><span>Sample theme</span><div class="seg" id="thm" role="group" aria-label="Sample theme"></div></div></div>
-<div id="stage"></div><p class="sm mut gap" id="note" aria-live="polite"></p></div></section>
+<section style="padding-top:0"><div class="ctl"><div id="surf" role="group" aria-label="Surface"></div><div id="ver" role="group" aria-label="Version"></div><div id="thm" role="group" aria-label="Theme"></div></div>
+<div id="stage"></div><p class="s m" style="margin-top:12px" id="note" aria-live="polite"></p></section>
 
-<section class="band soft"><div class="in"><h2>Trace where each decision came from</h2><p class="mut gap">Select a decision to see both sources and the result.</p>
-<div class="flow"><div id="dec" role="group" aria-label="Design decisions"></div><div id="map" aria-live="polite"></div></div></div></section>
+<section><h2>What was removed, and why</h2><table class="chg"><thead><tr><th>Element</th><th>Previous</th><th>Refined</th><th>Reason</th></tr></thead><tbody id="chg"></tbody></table></section>
 
-<section class="band"><div class="in"><h2>Each colour has one job</h2><p class="mut gap">Select a colour to copy its light value. Contrast is measured against white. Small text needs 4.5 and graphics need 3.0.</p><div class="sw" id="sw"></div><p class="sm mut gap" id="cop" aria-live="polite"></p>
-<div class="pair two" style="margin-top:32px"><div><h3>One fix to carry back to your CV</h3><p class="gap">Its small copper labels measure 3.89 against white, below the 4.5 needed. The kit keeps that copper for marks and uses a darker copper, at 5.23, for words.</p></div><div><h3>Passing stays quiet</h3><p class="gap">A metric within its limit takes no colour. Only a watch or a breach does, so problems stand out and green never competes with your teal.</p></div></div></div></section>
+<section><h2>Six colours do the everyday work</h2><p>Teal means action or emphasis. Copper marks a position, and nothing else.</p><div class="sw" id="sw"></div></section>
 
-<section class="band soft"><div class="in"><h2>The larger the type, the lighter it gets</h2><div style="margin-top:26px" id="ty"></div></div></section>
+<section><h2>One typeface, five sizes, three weights</h2><div class="ty" id="ty"></div></section>
 
-<section class="band"><div class="in"><h2>Working parts</h2><div class="pair two" style="margin-top:26px;gap:40px">
-<div><h3>Buttons</h3><div class="row"><button type="button">Run scenario</button><button type="button" class="sec">Export table</button><button type="button" class="dis" disabled>Unavailable</button></div>
-<h3 style="margin-top:28px">Status</h3><div class="row" id="stt"></div>
-<h3 style="margin-top:28px">Chart series, in fixed order</h3><div class="row sm" id="ser"></div></div>
-<div><h3>Measured axis</h3><p class="sm mut">Move the value. The status follows the limit.</p><svg class="ax" id="demo" role="img" aria-label="Limit used"></svg>
-<label for="use">Limit used, %</label><input id="use" type="range" min="0" max="120" value="63" style="padding:0;border:0;accent-color:var(--pri)"><p id="useout" class="gap"></p>
-<div style="margin-top:20px"><label for="shock">Rate shock, basis points</label><input id="shock" inputmode="numeric" value="-100"></div></div></div></div></section>
+<section><h2>Working parts</h2><div class="pt"><div><h3>Actions</h3><div class="act"><button type="button">Run scenario</button><button type="button" class="link">Export table</button></div></div><div><h3>Input</h3><div style="margin-top:12px"><label for="shock">Rate shock, basis points</label><input id="shock" inputmode="numeric" value="-100"></div></div><div><h3>Status</h3><div class="act" id="stt" style="min-height:44px"></div></div></div></section>
 
-<section class="band soft"><div class="in pair two" style="gap:48px"><div><h2>What I know and assume</h2><ul><li><b>Confirmed by you:</b> teal and copper, Plex Sans Light, all four uses, name left open.</li><li><b>Inferred:</b> other preferences, from the code of seven of your pages. A repeated choice shows what you accepted, not always what you prefer.</li><li><b>Assumed:</b> the reference file describes McKinsey's site correctly. I did not check it against the live site, or read its full licence terms.</li><li><b>Would change the design:</b> a wish for softer corners, or an employer template that takes priority.</li></ul></div>
-<div><h2>After you approve</h2><ol><li>Confirm the name and draw the wordmark.</li><li>Turn the tokens into a shared style file and design-system page.</li><li>Build the slide and memo templates.</li><li>Move the CV first, then the trading tools.</li></ol></div></div></section>
+<section><h2>Still open</h2><p>The name is a placeholder until you choose one. Moving to a single typeface replaces the IBM Plex Mono you accepted earlier; it can come back for table figures without changing anything else.</p></section>
 
 <script>
 {
-const $=i=>document.getElementById(i),cs=e=>getComputedStyle(e);
-/* measured axis: one drawing routine for every use */
-const axis=(s,{lo=0,hi=100,step=10,v,lim,labs=[]})=>{const w=s.clientWidth;if(!w)return;const y=22,X=a=>8+(a-lo)/(hi-lo)*(w-16),deep=!!s.closest('.deep'),ln=deep?'var(--deepmut)':'var(--ctl)',tx=deep?'#fff':'var(--ink)';let o=`<line x1="8" x2="${w-8}" y1="${y}" y2="${y}" stroke="${ln}"/>`;
-for(let a=lo;a<=hi+1e-9;a+=step)o+=`<line x1="${X(a)}" x2="${X(a)}" y1="${y-5}" y2="${y+5}" stroke="${ln}"/>`;
-if(lim!=null)o+=`<line x1="${X(lim)}" x2="${X(lim)}" y1="${y-12}" y2="${y+12}" stroke="${tx}" stroke-width="2"/>`;
-labs.forEach(([a,t])=>{const x=X(a),an=x<40?'start':x>w-40?'end':'middle';o+=`<text x="${an=='start'?0:an=='end'?w:x}" y="${y+30}" text-anchor="${an}">${t}</text>`});
-o+=`<circle cx="${X(v)}" cy="${y}" r="7" fill="${deep?'#E08A4E':'var(--mark)'}" stroke="${deep?'var(--deep)':'var(--bg)'}" stroke-width="2"/>`;s.innerHTML=o};
-const AX={hero:{hi:4,step:.5,v:2,labs:[[0,'Evidence'],[1,'Spec'],[2,'Review'],[3,'Build'],[4,'Roll out']]},cv:{lo:2010,hi:2026,step:1,v:2026,labs:[[2010,'Structuring'],[2018,'ALM'],[2026,'Now']]},
-s0:{hi:12,step:1,v:1,labs:[[0,'Slide 1 of 12']]},s1:{hi:12,step:1,v:6,labs:[[0,'Source: illustrative data'],[12,'6 of 12']]},s2:{hi:12,step:1,v:2,labs:[[12,'2 of 12']]},memo:{hi:20,step:1,v:12,labs:[[0,'Draft'],[12,'Today'],[20,'Decision']]}};
-const IC={Within:'<path d="M1 6.5 4.5 10 11 2"/>',Watch:'<path d="M6 1 11 11H1Z"/>',Breach:'<path d="M2 2 10 10M10 2 2 10"/>'},st=k=>`<span class="st ${k}"><svg viewBox="0 0 12 12" aria-hidden="true">${IC[k]}</svg>${k}</span>`;
-/* sample data */
-const KP=[['NII, rates down 100 bp','−62m','Limit −60m',62,60,0,80,'Breach'],['EVE, rates up 200 bp','−9.1%','Limit −15% of Tier 1',9.1,15,0,20,'Within'],['NSFR','103%','Minimum 100%, trigger 105%',103,100,90,130,'Watch']];
-const ROW=[['NII, rates down 100 bp','USD m','−62','−60','Breach'],['EVE, rates up 200 bp','% Tier 1','−9.1','−15.0','Within'],['LCR','%','138','100 min','Within'],['NSFR','%','103','100 min','Watch'],['FX liquidity gap, 1 month','USD m','−82','−100','Within']];
+const $=i=>document.getElementById(i),IC={Within:'<path d="M1 6.5 4.5 10 11 2"/>',Watch:'<path d="M6 1 11 11H1Z"/>',Breach:'<path d="M2 2 10 10M10 2 2 10"/>'},st=k=>`<span class="st ${k}"><svg viewBox="0 0 12 12" aria-hidden="true">${IC[k]}</svg>${k}</span>`;
+/* illustrative data; used = share of limit, or minimum divided by actual */
+const LIM=[['NII, rates down 100 bp','−62m','−60m',103,'Breach'],['EVE, rates up 200 bp, share of Tier 1','−9.1%','−15%',61,'Within'],['LCR','138%','min 100%',72,'Within'],['NSFR','103%','min 100%',97,'Watch'],['FX liquidity gap, 1 month','−82m','−100m',82,'Within']];
 const GAP=[['0-3m',8400],['3-12m',-3100],['1-3y',-5200],['3-5y',2800],['5y+',1800]],NII=[['Q1',62],['Q2',55],['Q3',47],['Q4',38]];
-const cols=(s,d,sign)=>{const w=s.clientWidth;if(!w)return;const h=230,t=26,b=28,mx=Math.max(...d.map(r=>r[1]),0),mn=Math.min(...d.map(r=>r[1]),0),Y=v=>t+(mx-v)/(mx-mn)*(h-t-b-(mn<0?20:0)),bw=w/d.length,cw=Math.min(24*(w>600?2:1.5),bw*.5);
-s.innerHTML=d.map(([k,v],i)=>{const x=bw*(i+.5),y=Math.min(Y(v),Y(0)),H=Math.abs(Y(v)-Y(0)),l=(sign?(v>0?'+':'−'):'')+Math.abs(v).toLocaleString('en-US');return`<rect x="${x-cw/2}" y="${y}" width="${cw}" height="${H}" fill="var(--${v<0?'c2':'c1'})"><title>${k}: ${l}m</title></rect><text class="v" x="${x}" y="${v<0?y+H+16:y-8}" text-anchor="middle">${l}</text><text x="${x}" y="${h-4}" text-anchor="middle">${k}</text>`}).join('')+`<line x1="0" x2="${w}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ctl)"/>`};
+/* columns: plot is 200px high with 24px kept free for labels at each end */
+const chart=(d,hot,sign)=>{const mx=Math.max(0,...d.map(r=>r[1])),mn=Math.min(0,...d.map(r=>r[1])),k=(200-24-(mn?24:0))/(mx-mn),z=24+mx*k;return`<div class="ch">${d.map(([l,v],i)=>{const h=Math.abs(v)*k,t=v<0?z:z-h,on=hot(v,i);return`<div><div class="p"><i class="${on?'on':''}" style="top:${t}px;height:${h}px"></i><span class="${on?'w':'m'}" style="top:${v<0?t+h+4:t-24}px">${sign?(v>0?'+':'−'):''}${Math.abs(v).toLocaleString('en-US')}</span><u style="top:${z}px"></u></div><p class="m s" style="margin-top:8px">${l}</p></div>`}).join('')}</div>`};
 let real=false;
-const T=(h,r)=>`<div class="scroll"><table><thead><tr>${h}</tr></thead><tbody>${r}</tbody></table></div>`;
 const V={
-cv:()=>`<div class="nav"><b>Your Name</b><span>Work</span><span>Experience</span><span>Contact</span></div><div class="pad"><p class="lab">Treasury and balance sheet strategy</p><p class="d1" style="margin:12px 0 20px;max-width:15ch">I turn balance sheet risk into decisions</p><p style="font-size:18px;line-height:28px">ALM strategy, structured products and the models behind them, designed and coded by one person.</p><div class="row" style="margin-top:24px"><button type="button">See the work</button><button type="button" class="sec">Download CV</button></div><div style="margin-top:36px"><svg class="ax" data-ax="cv" role="img" aria-label="Sample career timeline from structuring to ALM to now"></svg></div></div>
-<div class="pad" style="background:var(--soft);border-top:1px solid var(--line)"><div class="three">${[['39%','smaller NII loss in a 100 bp rate fall'],['5 days','taken out of month-end reporting'],['12','models in daily use']].map(f=>`<div class="card"><span class="fig">${f[0]}</span><p class="gap" style="font-size:15px">${f[1]}</p></div>`).join('')}</div></div>
-<div class="deep pad"><p class="d2">Discuss a role or a project</p><p style="color:var(--deepmut);margin:10px 0 18px">Replies within two working days.</p><button type="button" class="ond">Get in touch</button></div>`,
-sl:()=>`<div class="stagebg"><div class="slide"><div><p class="d2" style="max-width:26ch">Extending hedges would cut the NII loss from a 100 bp fall by 39%</p><p style="margin-top:8px;color:var(--mut);font-size:15px">Projected loss in 12-month NII from a 100 bp fall if one third is extended each quarter, USD m</p></div><svg class="ch" data-ch="nii" role="img" aria-label="Projected NII loss narrows from 62 million in Q1 to 55, 47 and 38 million in Q4"></svg><svg class="ax" data-ax="s1" aria-hidden="true"></svg></div>
-<div class="two half" style="margin-top:24px"><div class="slide deep"><p style="color:var(--deepmut)">ALCO, quarterly review</p><p class="d2">Balance sheet positioning for lower rates</p><svg class="ax" data-ax="s0" aria-hidden="true"></svg></div>
-<div class="slide"><p class="d2" style="font-size:24px">Extend hedges now to return within limit</p><dl class="scq"><dt>Situation</dt><dd>NII falls when rates fall.</dd><dt>Complication</dt><dd>The loss is 62m, above the 60m limit.</dd><dt>Question</dt><dd>Extend now or wait?</dd><dt>Answer</dt><dd>Extend a third each quarter.</dd></dl><svg class="ax" data-ax="s2" aria-hidden="true"></svg></div></div></div>`,
-db:()=>`<div class="acct ${real?'real':''}"><b>${real?'Real money account':'Paper account'}</b><span>${real?'Orders will be sent to the market':'Simulated orders only'}</span><button type="button" class="sec" id="acct">Show ${real?'paper':'real money'} state</button></div>
-<div class="pad"><p class="d2">One breach and one watch need a decision</p><p style="font-size:14px;color:var(--mut);margin-top:8px">USD, as of 30 November 2026, illustrative</p><div class="three kp" style="margin-top:22px">${KP.map((k,i)=>`<div class="card"><p style="font-size:15px">${k[0]}</p><span class="fig" style="margin:6px 0">${k[1]}</span>${st(k[7])}<svg class="ax" data-kp="${i}" role="img" aria-label="${k[0]} ${k[1]}, ${k[2]}"></svg><p style="font-size:14px;color:var(--mut)">${k[2]}</p></div>`).join('')}</div>
-<div style="margin-top:32px"><h3>Repricing gap by maturity, USD m</h3><p style="font-size:14px;color:var(--mut)">Above the line, more assets than liabilities reprice. Below it, fewer.</p><svg class="ch" data-ch="gap" role="img" aria-label="Repricing gap in USD million: plus 8,400 at 0 to 3 months, minus 3,100 at 3 to 12 months, minus 5,200 at 1 to 3 years, plus 2,800 at 3 to 5 years, plus 1,800 beyond 5 years"></svg></div>
-<h3 style="margin:32px 0 6px">Limits</h3>${T('<th>Metric</th><th>Unit</th><th class="n">Value</th><th class="n">Limit</th><th>Status</th>',ROW.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td>${st(r[4])}</td></tr>`).join(''))}</div>`,
-me:()=>`<div class="pad"><div class="memo"><div style="display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between"><b style="font-weight:var(--hw);font-size:18px">Your Name</b><span style="font:14px var(--mono);color:var(--mut)">Memo, for decision</span></div><p class="d2" style="margin-top:32px">Approve extending one third of maturing hedges each quarter</p><p>A 100 bp fall would cost 62m of NII, above the 60m limit. Extending in thirds is projected to bring that to 38m within four quarters. Waiting keeps flexibility but leaves the breach open.</p>
-${T('<th>Option</th><th class="n">NII loss, USD m</th><th class="n">Limit used</th><th>Status</th>',`<tr><td><b style="font-weight:600">Extend in thirds</b></td><td class="n">38</td><td class="n">63%</td><td>${st("Within")}</td></tr><tr><td>Extend all now</td><td class="n">31</td><td class="n">52%</td><td>${st("Within")}</td></tr><tr><td>Wait</td><td class="n">62</td><td class="n">103%</td><td>${st("Breach")}</td></tr>`)}<p style="font-size:14px;color:var(--mut)">As of 30 November 2026, projected four quarters ahead. Illustrative.</p>
-<div><p class="lab">Decision requested</p><p>Approve the first third at the next ALCO.</p></div><div><p class="lab">Known and assumed</p><p>Hedge maturities are known. Deposit behaviour is assumed unchanged, and a faster outflow would change the advice.</p></div><svg class="ax" data-ax="memo" role="img" aria-label="Between draft and decision, today"></svg></div></div>`};
-let v='cv',sty='kit',th='light';
-const NOTE={kit:'Integrated kit: your identity in the reference\'s structure.',own:'Your current look: colours, corners and type weights from your live CV, applied to all four surfaces. Watch amber is added because the CV has no text-safe one.',ref:'Reference: colours, weights, corners and buttons from the attached file, with Inter in place of the proprietary McKinsey Sans. It defines no dark theme, so dark is unavailable. The measured axis is shown for layout only.'};
-const paint=()=>{const g=$('stage');
-g.querySelectorAll('[data-ax]').forEach(s=>axis(s,AX[s.dataset.ax]));
-g.querySelectorAll('[data-kp]').forEach(s=>{const k=KP[s.dataset.kp];axis(s,{lo:k[5],hi:k[6],step:(k[6]-k[5])/8,v:k[3],lim:k[4],labs:[[k[4],k[4]+'']]})});
-g.querySelectorAll('[data-ch]').forEach(s=>s.dataset.ch=='gap'?cols(s,GAP,1):cols(s,NII,0))};
-const seg=(id,o,cur,dis)=>$(id).innerHTML=o.map(([k,t])=>`<button type="button" id="${id}-${k}" aria-pressed="${k==cur}" ${dis==k?'disabled':''}>${t}</button>`).join('');
-const show=()=>{if(sty=='ref')th='light';seg('surf',[['cv','CV and site'],['sl','Slides'],['db','Dashboard'],['me','Memo']],v);seg('sty',[['kit','Integrated kit'],['own','Your current CV'],['ref','Reference']],sty);seg('thm',[['light','Light'],['dark','Dark']],th,sty=='ref'?'dark':'');
-const g=$('stage');g.dataset.style=sty;g.style.colorScheme=th;g.innerHTML=V[v]();$('note').textContent=NOTE[sty];paint()};
-const pick=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;f(b.id.split('-')[1]);show();$(b.id)?.focus({preventScroll:true})});
-pick('surf',k=>v=k);pick('sty',k=>sty=k);pick('thm',k=>th=k);
-$('stage').addEventListener('click',e=>{if(e.target.id=='acct'){real=!real;show();$('acct').focus({preventScroll:true})}});
-/* decision trace: name, yours, reference, result, source, reason */
-const D=[['Action colour','Teal #0F5551','Electric blue #2251FF','Teal #0F5551','Yours','Blue on navy reads as another firm\'s brand. Teal is yours and has stronger contrast: 8.61 against 5.69.'],
-['Headline weight','500 to 900','300, very large','300, up to 72px','Reference','Size carries the authority, so weight can drop. This is the reference\'s strongest idea.'],
-['Typeface','IBM Plex Sans and Mono','McKinsey Sans','IBM Plex Sans and Mono','Yours','McKinsey Sans is proprietary. Plex is free, has a true light weight and is already on your CV.'],
-['Corners','0 to 22px, varies by page','0px','0px','Reference','Your newest pages are already close to square. One rule ends the mix.'],
-['Depth','Shadows on some pages','Flat','Flat','Reference','Hairlines and grounds separate panels, and they print cleanly.'],
-['Dark band','Teal #0F5551','Navy #051C2C','Deep teal #0A2624','New','A darker step of your own teal gives the same anchor without borrowing the navy.'],
-['Copper','Labels and marks','No equivalent','Marks #C26A2F, words #A85620','Yours, corrected','Copper on white was too faint for small text, so words take a darker step.'],
-['Body text','Weight 400','Weight 300','Weight 400','Yours','Light text at 16px tires the eye in dense documents.'],
-['Small labels','Tracked capitals in mono','Bold 14px','Semibold 14px, sentence case','New','Easier to read than capitals, and clearly different from table figures.'],
-['Signature','Measured axis','Black circular arrow','Measured axis','Yours','It shows position against a limit, which is what your work is about. The arrow is McKinsey\'s own mark.']];
-let d=0;const trace=()=>{const r=D[d],a=/Yours|New/.test(r[4]),b=/Reference|New/.test(r[4]);$('dec').innerHTML=D.map((x,i)=>`<button type="button" id="d-${i}" aria-pressed="${i==d}">${x[0]}<small>${x[4]}</small></button>`).join('');
-const L=(x,on)=>`<path d="M${x} 0V16Q${x} 24 50 24V44" fill="none" stroke="var(--${on?'pri':'line'})" stroke-width="${on?3:1.5}" vector-effect="non-scaling-stroke"/>`;
-$('map').innerHTML=`<div class="two" style="gap:16px"><div class="node ${a?'on':'off'}"><span class="sm">Your pages</span><b>${r[1]}</b></div><div class="node ${b?'on':'off'}"><span class="sm">Reference file</span><b>${r[2]}</b></div></div><svg class="join" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true">${b?L(25,a)+L(75,b):L(75,b)+L(25,a)}</svg><div class="res"><span>Integrated kit</span><b>${r[3]}</b></div><p id="why">${r[5]}</p>`};
-$('dec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;d=+b.id.slice(2);trace();$('d-'+d).focus({preventScroll:true})});trace();
-/* swatches */
-const lum=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0),con=h=>(1.05/(lum(h)+.05)).toFixed(2);
-const S=[['Teal','#0F5551','Actions and links'],['Deep teal','#0A2624','Title and contact bands'],['Copper','#C26A2F','Markers and chart series'],['Copper label','#A85620','Small labels'],['Ink','#20302E','Text'],['Muted','#5F6F6B','Secondary text'],['Watch','#8A6410','Near a limit'],['Breach','#A3312A','Past a limit, real money']];
-$('sw').innerHTML=S.map(s=>`<button type="button" data-h="${s[1]}"><i style="background:${s[1]}"></i><b>${s[0]}</b><code>${s[1]}</code><br>${s[2]}<br><span class="mut">Contrast ${con(s[1])}</span></button>`).join('');
-$('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;const h=b.dataset.h,say=t=>$('cop').textContent=t;try{navigator.clipboard.writeText(h).then(()=>say(h+' copied.'),()=>say('Copy was blocked. The value is '+h+'.'))}catch{say('The value is '+h+'.')}};
-$('ty').innerHTML=[['Display, 52 / 300','font-size:clamp(34px,5vw,52px);font-weight:300;line-height:1.1;letter-spacing:-.01em','Rates fell. The hedge held.'],['Section, 36 / 300','font-size:clamp(26px,3.6vw,36px);font-weight:300;line-height:1.17','Funding costs drive the margin'],['Heading, 22 / 500','font-size:22px;font-weight:500','Limits and triggers'],['Body, 16 / 400','','The position stays within limits in every scenario tested, and the margin for error is stated beside each figure.'],['Label, 14 / 600','font-size:14px;font-weight:600;color:var(--lab)','Decision requested'],['Table figures, Plex Mono','font:400 14px var(--mono)','1,284.50   −38.00   103.0%']].map(t=>`<div class="ty"><span class="sm mut">${t[0]}</span><div style="${t[1]}">${t[2]}</div></div>`).join('');
+cv:()=>`<div class="nav"><b>Your Name</b><span>Work</span><span>Experience</span><span>Contact</span></div><div class="pad"><p class="d">I turn balance sheet risk into decisions</p><p class="m" style="margin-top:20px">Treasury strategy, structured products and the models behind them, designed and coded by one person.</p><div class="act"><button type="button">See the work</button><button type="button" class="link">Download CV</button></div><div class="tl s m" style="margin-top:72px"><span>Structuring</span><span>ALM</span><span style="color:var(--ink)">Now</span></div>
+<div class="cols" style="margin-top:72px">${[['39%','smaller NII loss in a 100 bp rate fall'],['5 days','taken out of month-end reporting'],['12','models in daily use']].map(f=>`<div><p class="t">${f[0]}</p><p class="s m" style="margin-top:4px">${f[1]}</p></div>`).join('')}</div></div>`,
+sl:()=>`<div class="slide"><div><p class="t">Extending hedges would cut the NII loss from a 100 bp fall by 39%</p><p class="s m" style="margin-top:8px">Projected 12-month loss if one third is extended each quarter, USD m</p></div><div role="img" aria-label="Projected NII loss: 62, 55, 47 and 38 million, Q1 to Q4">${chart(NII,(v,i)=>i==3,0)}</div><div class="f s m"><span>Source: illustrative data</span><span>6</span></div></div>
+<div class="pair"><div class="slide dark"><p class="s">ALCO, quarterly review</p><p class="t">Balance sheet positioning for lower rates</p><p class="s">30 November 2026</p></div><div class="slide"><p class="h" style="font-size:20px;line-height:28px;font-weight:500">Extend hedges now to return within limit</p><dl class="q"><dt>Situation</dt><dd>NII falls when rates fall.</dd><dt>Complication</dt><dd>The loss is 62m, above the 60m limit.</dd><dt>Question</dt><dd>Extend now or wait?</dd><dt>Answer</dt><dd>Extend a third each quarter.</dd></dl><div class="f s m"><span></span><span>2</span></div></div></div>`,
+db:()=>`<div class="acct s ${real?'real':''}"><span class="w">${real?'Real money account':'Paper account'}</span><span>${real?'Orders go to the market':'Simulated orders only'}</span><button type="button" class="link" id="acct" style="font-size:14px">Show ${real?'paper':'real money'} state</button></div>
+<div class="pad"><p class="t">One breach and one watch need a decision</p><p class="s m" style="margin-top:8px">USD, as of 30 November 2026, illustrative</p>
+<table class="lim" style="margin-top:32px"><thead><tr><th>Metric</th><th class="n">Value</th><th class="n">Limit</th><th class="axc"><div class="axh">Limit used<span>100%</span></div></th><th>Status</th></tr></thead><tbody>${LIM.map(r=>`<tr><td>${r[0]}</td><td class="n w">${r[1]}</td><td class="n m">${r[2]}</td><td class="axc"><div class="ax" role="img" aria-label="${r[3]}% of limit used" title="${r[3]}% of limit used"><i></i><b style="left:${r[3]/1.2}%"></b></div></td><td>${st(r[4])}</td></tr>`).join('')}</tbody></table><p class="s m" style="margin-top:12px">For minimum ratios, limit used is the minimum divided by the actual.</p>
+<h3 style="margin-top:56px">Repricing gap, USD m</h3><div role="img" aria-label="Repricing gap in USD million: plus 8,400 at 0 to 3 months, minus 3,100 at 3 to 12 months, minus 5,200 at 1 to 3 years, plus 2,800 at 3 to 5 years, plus 1,800 beyond 5 years">${chart(GAP,()=>1,1)}</div></div>`,
+me:()=>`<div class="pad"><div class="memo"><div class="s m" style="display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px"><span class="w" style="color:var(--ink)">Your Name</span><span>Memo for decision, 30 November 2026</span></div><p class="t">Approve extending one third of maturing hedges each quarter</p><p>A 100 bp fall would cost 62m of NII, above the 60m limit. Extending in thirds is projected to bring that to 38m within four quarters. Waiting keeps flexibility but leaves the breach open.</p>
+<div class="scroll"><table><thead><tr><th>Option</th><th class="n">NII loss, USD m</th><th class="n">Limit used</th><th>Status</th></tr></thead><tbody>${[['Extend in thirds',38,63,'Within'],['Extend all now',31,52,'Within'],['Wait',62,103,'Breach']].map((r,i)=>`<tr class="${i?'':'w'}"><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}%</td><td>${st(r[3])}</td></tr>`).join('')}</tbody></table></div>
+<div><p class="w">Decision requested</p><p>Approve the first third at the next ALCO.</p></div><div><p class="w">Known and assumed</p><p>Hedge maturities are known. Deposit behaviour is assumed unchanged, and a faster outflow would change the advice.</p></div><p class="s m">Figures are illustrative.</p></div></div>`};
+const NM={cv:'CV and site',sl:'Slides',db:'Dashboard',me:'Memo'};let v='cv',ver='new',th='light';
+const seg=(id,o,cur,dis)=>$(id).innerHTML=o.map(([k,t])=>`<button type="button" id="${id}-${k}" aria-pressed="${k==cur}" ${k==dis?'disabled':''}>${t}</button>`).join('');
+const show=()=>{const old=ver=='old';if(old)th='light';seg('surf',Object.entries(NM),v);seg('ver',[['new','Refined'],['old','Previous']],ver);seg('thm',[['light','Light'],['dark','Dark']],th,old?'dark':'');
+$('stage').style.colorScheme=th;$('stage').innerHTML=old?`<picture><source media="(max-width:767px)" srcset="previous/${v}-phone.png"><img src="previous/${v}-wide.png" alt="Previous version of the ${NM[v]} sample" style="width:100%"></picture>`:V[v]();
+$('note').textContent=old?'Previous version 0.1, shown as a picture in the light theme.':'Refined version 0.2. Names and figures are illustrative.'};
+const pick=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;f(b.id.split('-')[1]);show();$(b.id).focus({preventScroll:true})});
+pick('surf',k=>v=k);pick('ver',k=>ver=k);pick('thm',k=>th=k);
+$('stage').addEventListener('click',e=>{if(e.target.id=='acct'){real=!real;show();$('acct').focus({preventScroll:true})}});show();
+$('chg').innerHTML=[['Panels','Bordered boxes on grey','Thin rules on white','White space already separates them'],['Dashboard','Three cards repeated in a table','One table with the axis inside','Each figure appears once, on a shared limit line'],['Copper','Labels, markers and charts','Position markers only','One meaning, and the faint labels are gone'],['Status','Filled or outlined tags','Icon and word','Still clear without colour'],['Charts','Two colours','One; grey for context in a series','Emphasis follows the headline'],['Measured axis','On every surface, with ticks','Only where position matters','A signature repeated everywhere becomes decoration'],['Dark band','Title slide and contact band','Title slide only','One strong moment'],['Buttons','Filled and outlined','One filled; others are links','The main action is obvious'],['Typeface','Plex Sans and Plex Mono','Plex Sans','Its digits already align in columns']].map(r=>`<tr><td class="w">${r[0]}</td><td class="m" data-l="Previous">${r[1]}</td><td data-l="Refined">${r[2]}</td><td class="m" data-l="Reason">${r[3]}</td></tr>`).join('');
+$('sw').innerHTML=[['Ink','#20302E','Text'],['Muted','#5F6F6B','Secondary text'],['Rule','#DFE5E3','Dividers'],['White','#FFFFFF','Page'],['Teal','#0F5551','Action, emphasis'],['Copper','#C26A2F','Position']].map(s=>`<div class="s"><i style="background:${s[1]}"></i><p class="w">${s[0]}</p><p>${s[1]}</p><p class="m">${s[2]}</p></div>`).join('');
+$('ty').innerHTML=[['Display, 48 light','h1','Rates fell. The hedge held.'],['Title, 32 light','h2','Funding costs drive the margin'],['Heading, 20 medium','h3','Limits and triggers'],['Body, 16 regular','p','The margin for error is stated beside each figure.'],['Small, 14 regular','p class="s"','Source, units, dates and table figures: 1,284.50']].map(t=>`<div><span class="s m">${t[0]}</span><${t[1]}${t[1]=='h1'||t[1]=='h2'||t[1]=='h3'?' role="presentation"':''}>${t[2]}</${t[1].split(' ')[0]}></div>`).join('');
 $('stt').innerHTML=Object.keys(IC).map(st).join('');
-$('ser').innerHTML=['Teal','Copper','Blue','Plum'].map((n,i)=>`<span style="display:inline-flex;gap:8px;align-items:center"><i style="width:28px;height:12px;background:var(--c${i+1})"></i>${n}</span>`).join('');
-const demo=()=>{const x=+$('use').value,k=x>100?'Breach':x>=90?'Watch':'Within';axis($('demo'),{hi:120,step:10,v:x,lim:100,labs:[[0,'0'],[100,'Limit 100']]});$('useout').innerHTML=st(k)+` at ${x}% of the limit`};$('use').oninput=demo;
-const all=()=>{paint();axis(document.querySelector('[data-ax=hero]'),AX.hero);demo()};
-show();all();const ro=new ResizeObserver(all);ro.observe($('stage'));document.fonts?.ready.then(all);
 }
 </script></body></html>
