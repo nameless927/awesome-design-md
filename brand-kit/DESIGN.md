@@ -1,5 +1,5 @@
 ---
-version: "0.4-draft"
+version: "0.5-draft"
 status: "For review. Nothing has been implemented from this file yet."
 name: "Your Name (placeholder)"
 description: "A minimalist personal design kit for finance work: white space, thin rules, light headlines, one typeface, navy as the lead colour, and antique gold used only to mark a position."
@@ -39,14 +39,14 @@ colors:            # light value, then dark value. Light is the default.
 typography:
   family: '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif'
   display: { size: 48px, weight: 300, lineHeight: 1.12, letterSpacing: -0.01em, phone: 34px }
-  title:   { size: 32px, weight: 300, lineHeight: 1.22, phone: 26px }   # also large figures
+  title:   { size: 32px, weight: 300, lineHeight: 1.18, phone: 26px }   # also large figures
   heading: { size: 20px, weight: 500, lineHeight: 28px }
-  body:    { size: 16px, weight: 400, lineHeight: 24px }                # weight 500 on buttons and labels
+  body:    { size: 16px, weight: 400, lineHeight: 23px }                # weight 500 on buttons and labels
   small:   { size: 14px, weight: 400, lineHeight: 20px }                # tables, sources, units
 
 rounded: 0px        # circles only for axis markers
 shadows: none
-spacing: [4px, 8px, 16px, 24px, 32px, 56px, 72px, 96px]
+spacing: { row: 10px, small: 12px, paragraph: 16px, group: 24px, block: 40px, major: 52px, section: 72px }
 borders: { rule: 1px, selected: 2px, focus: 3px }
 
 components:
@@ -54,7 +54,7 @@ components:
   link-action:  { text: navy, underline: 1px, minHeight: 44px, pressed: navy-pressed }
   input:        { border: bottom 1px blue-gray, background: none, text: charcoal, minHeight: 44px }
   tab:          { text: slate-blue, selected: charcoal with a 2px navy underline }
-  table:        { header: small slate-blue over a 1px taupe line, cell: small, value: weight 500, border: bottom 1px rule, padding: 14px 24px 14px 0 }
+  table:        { header: small slate-blue over a 1px taupe line, cell: small, value: weight 500, border: bottom 1px rule, padding: 10px 24px 10px 0 }
   axis:         { line: 1px rule, limit: 1px charcoal, marker: 11px antique-gold, or maroon for a negative result }
   status:       { within: tick in charcoal, watch: triangle in watch, breach: cross in maroon, word: always }
   account-bar:  { paper: 1px dashed blue-gray below, real: solid maroon fill with on-maroon text }
@@ -68,7 +68,21 @@ components:
 
 Professional, clean, minimalist. **If a mark carries no information, remove it.**
 
-## 1. What changed in 0.4
+## 1. What changed in 0.5
+
+Spacing only, about a quarter tighter. Text sizes, colours and 44px touch targets are unchanged.
+
+| Gap | 0.4 | 0.5 |
+|---|---|---|
+| Between sections | 96px | 72px |
+| Table row height | 49px | 41px |
+| Around each page, top and bottom | Up to 72px | Up to 52px |
+| Between blocks | 56 to 72px | 40 to 52px |
+| Between paragraphs | 24px | 16px |
+| Body line height | 24px | 23px |
+| Slide chart height | 200px | 250px, because a slide has a fixed shape |
+
+### What changed in 0.4
 
 **Any result below zero is maroon**, in every form it takes: figure, label, bar, point or dot.
 
@@ -161,7 +175,7 @@ Left out on purpose: electric blue, the reference's navy, McKinsey Sans and the 
 - Nothing on screen is smaller than 14px.
 - Sentence case everywhere. No tracked capitals.
 - Text runs up to 66 characters a line. Content is up to 1072px wide.
-- Leave 96px between page sections, less on phones. Add space before you add a line, and a line before you add a box.
+- Leave 72px between page sections, less on phones. Add space before you add a line, and a line before you add a box.
 - Below 768px, everything stacks into one column.
 
 ## 6. The measured axis
